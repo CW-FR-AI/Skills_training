@@ -1,0 +1,2152 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Formation Skills Claude — De zéro à expert</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #faf7f2;
+    --surface: #ffffff;
+    --surface-alt: #f3eee5;
+    --text: #1a1a1a;
+    --text-muted: #5c5c5c;
+    --text-subtle: #8a8a8a;
+    --border: #e5e0d4;
+    --border-strong: #c8c0ae;
+    --accent: #1f3a5f;
+    --accent-soft: #e8eef5;
+    --success: #2d5d3a;
+    --success-soft: #e0eee4;
+    --fiche: #6b3410;
+    --fiche-soft: #f4e6d4;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  .layout {
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    min-height: 100vh;
+  }
+
+  /* Sidebar */
+  .sidebar {
+    background: var(--surface-alt);
+    border-right: 1px solid var(--border);
+    padding: 32px 24px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+  }
+  .brand {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 20px;
+    line-height: 1.3;
+    color: var(--text);
+    margin-bottom: 4px;
+    letter-spacing: -0.01em;
+  }
+  .brand-sub {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 28px;
+    letter-spacing: 0.02em;
+  }
+  .progress-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 14px;
+    margin-bottom: 28px;
+  }
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 8px;
+  }
+  .progress-bar {
+    height: 4px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--accent);
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+  .nav-section {
+    font-size: 11px;
+    color: var(--text-subtle);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin: 24px 0 8px 0;
+    padding: 0 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .nav-section::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+  .nav-list { list-style: none; }
+  .nav-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 8px;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background 0.15s;
+    font-size: 14px;
+    line-height: 1.4;
+    color: var(--text);
+    border: none;
+    background: none;
+    text-align: left;
+    width: 100%;
+    font-family: inherit;
+  }
+  .nav-item:hover { background: rgba(0,0,0,0.04); }
+  .nav-item.current { background: var(--surface); font-weight: 500; }
+  .nav-item.current::before {
+    content: '';
+    width: 2px;
+    background: var(--accent);
+    align-self: stretch;
+    margin-right: 6px;
+  }
+  .nav-item.fiche.current::before { background: var(--fiche); }
+  .nav-num {
+    font-family: 'Fraunces', serif;
+    color: var(--text-subtle);
+    font-size: 13px;
+    min-width: 18px;
+  }
+  .nav-item.current .nav-num { color: var(--accent); }
+  .nav-item.fiche.current .nav-num { color: var(--fiche); }
+  .nav-item.fiche .nav-num {
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    font-size: 11px;
+    text-transform: uppercase;
+    color: var(--fiche);
+    background: var(--fiche-soft);
+    padding: 2px 6px;
+    border-radius: 3px;
+    min-width: auto;
+  }
+  .nav-check {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 1px solid var(--border-strong);
+    flex-shrink: 0;
+    margin-top: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+  }
+  .nav-check.done {
+    background: var(--success);
+    border-color: var(--success);
+  }
+  .nav-check.done::after {
+    content: '';
+    width: 6px;
+    height: 3px;
+    border-left: 1.5px solid white;
+    border-bottom: 1.5px solid white;
+    transform: rotate(-45deg) translate(1px, -1px);
+  }
+
+  /* Main */
+  .main {
+    padding: 64px 80px;
+    max-width: 860px;
+  }
+  .chapter { display: none; }
+  .chapter.active { display: block; animation: fadeIn 0.3s ease; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .eyebrow {
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+  }
+  .eyebrow.fiche-tag { color: var(--fiche); }
+  h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 44px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 24px;
+    color: var(--text);
+  }
+  h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 28px;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    margin: 48px 0 16px 0;
+    color: var(--text);
+  }
+  h3 {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 20px;
+    line-height: 1.3;
+    margin: 32px 0 12px 0;
+    color: var(--text);
+  }
+  h4 {
+    font-size: 15px;
+    font-weight: 600;
+    margin: 24px 0 8px 0;
+    color: var(--text);
+  }
+  p { margin-bottom: 16px; color: var(--text); }
+  ul, ol {
+    margin: 12px 0 20px 0;
+    padding-left: 24px;
+  }
+  li { margin-bottom: 8px; }
+  strong { font-weight: 600; }
+  em { font-style: italic; }
+  blockquote {
+    border-left: 3px solid var(--accent);
+    padding: 4px 0 4px 20px;
+    margin: 20px 0;
+    color: var(--text-muted);
+    font-style: italic;
+  }
+  code {
+    font-family: 'JetBrains Mono', 'Courier New', monospace;
+    background: var(--surface-alt);
+    padding: 1px 6px;
+    border-radius: 3px;
+    font-size: 0.88em;
+  }
+  pre {
+    background: #1f2530;
+    color: #e8e8e8;
+    padding: 16px 20px;
+    border-radius: 6px;
+    overflow-x: auto;
+    margin: 20px 0;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  pre code {
+    background: none;
+    color: inherit;
+    padding: 0;
+    font-size: inherit;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 14px;
+  }
+  th, td {
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  th {
+    background: var(--surface-alt);
+    font-weight: 600;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+  }
+  .callout {
+    background: var(--accent-soft);
+    border-left: 3px solid var(--accent);
+    padding: 16px 20px;
+    margin: 24px 0;
+    border-radius: 0 4px 4px 0;
+  }
+  .callout-title {
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--accent);
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .callout p:last-child { margin-bottom: 0; }
+  .callout.warn {
+    background: #fef3e8;
+    border-left-color: #b6651a;
+  }
+  .callout.warn .callout-title { color: #b6651a; }
+  .callout.fiche-callout {
+    background: var(--fiche-soft);
+    border-left-color: var(--fiche);
+  }
+  .callout.fiche-callout .callout-title { color: var(--fiche); }
+  .lead {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    line-height: 1.5;
+    color: var(--text-muted);
+    margin-bottom: 32px;
+    font-weight: 400;
+  }
+
+  /* Fiche-specific styling */
+  .fiche-hero {
+    background: linear-gradient(135deg, var(--fiche-soft) 0%, #f9efde 100%);
+    border-left: 4px solid var(--fiche);
+    padding: 24px 28px;
+    border-radius: 0 6px 6px 0;
+    margin-bottom: 32px;
+  }
+  .fiche-hero .lead { margin-bottom: 0; }
+  .step {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    gap: 16px;
+    margin: 24px 0;
+    padding: 20px 24px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+  }
+  .step-num {
+    width: 32px;
+    height: 32px;
+    background: var(--fiche);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 16px;
+  }
+  .step-content h4 {
+    margin-top: 0;
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 17px;
+  }
+  .step-content p:last-child { margin-bottom: 0; }
+  .checklist {
+    list-style: none;
+    padding-left: 0;
+  }
+  .checklist li {
+    position: relative;
+    padding-left: 28px;
+    margin-bottom: 10px;
+  }
+  .checklist li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 6px;
+    width: 14px;
+    height: 14px;
+    border: 1.5px solid var(--border-strong);
+    border-radius: 3px;
+    background: var(--surface);
+  }
+
+  /* Footer nav */
+  .chapter-footer {
+    margin-top: 64px;
+    padding-top: 32px;
+    border-top: 1px solid var(--border);
+  }
+  .complete-btn {
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: inherit;
+    margin-bottom: 24px;
+    transition: opacity 0.15s;
+  }
+  .complete-btn.fiche-btn { background: var(--fiche); }
+  .complete-btn:hover { opacity: 0.9; }
+  .complete-btn.done { background: var(--success); }
+  .complete-btn.done::before { content: '✓ '; }
+  .footer-nav {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .footer-link {
+    flex: 1;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    border-radius: 6px;
+    padding: 16px 20px;
+    cursor: pointer;
+    text-align: left;
+    font-family: inherit;
+    transition: border-color 0.15s;
+  }
+  .footer-link:hover { border-color: var(--border-strong); }
+  .footer-link:disabled { opacity: 0.4; cursor: not-allowed; }
+  .footer-link-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 4px;
+  }
+  .footer-link-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+  }
+  .footer-link.next { text-align: right; }
+
+  /* Responsive */
+  @media (max-width: 980px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar {
+      position: relative;
+      height: auto;
+      border-right: none;
+      border-bottom: 1px solid var(--border);
+    }
+    .main { padding: 32px 24px; }
+    h1 { font-size: 32px; }
+    h2 { font-size: 24px; }
+    .step { grid-template-columns: 1fr; gap: 8px; }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand">Formation Skills Claude</div>
+    <div class="brand-sub">De zéro à expert — 8 modules + 3 fiches pratiques</div>
+
+    <div class="progress-block">
+      <div class="progress-label">
+        <span>Progression</span>
+        <span id="progress-text">0 / 12</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+    </div>
+
+    <div class="nav-section">Modules</div>
+    <div class="nav-list" id="nav-list-modules"></div>
+
+    <div class="nav-section">Fiches pratiques</div>
+    <div class="nav-list" id="nav-list-fiches"></div>
+  </aside>
+
+  <main class="main" id="main">
+
+    <!-- INTRO -->
+    <section class="chapter" id="intro" data-title="Introduction">
+      <div class="eyebrow">Introduction</div>
+      <h1>Formation Skills Claude</h1>
+      <p class="lead">Une formation complète sur les Skills Claude — de la mécanique fondamentale au déploiement stratégique en environnement IB. Pour les professionnels qui veulent transformer leurs routines en infrastructure réutilisable.</p>
+
+      <h2>Ce que sont les Skills</h2>
+      <p>Une Skill, c'est un dossier contenant un fichier <code>SKILL.md</code> qui encode une routine de production : format de livrable, conventions de ton, étapes de processus, cas limites. Une fois packagée et rendue disponible à Claude, la skill se déclenche automatiquement quand un utilisateur formule une demande qui tombe dans son périmètre.</p>
+      <p>L'innovation centrale, c'est ce déclenchement automatique : tu ne copies plus ton prompt parfait à chaque fois — tu écris la formulation naturelle, et la skill s'active.</p>
+
+      <h2>Pourquoi cette formation</h2>
+      <p>Beaucoup de professionnels du conseil financier ont entendu parler des Skills, en ont peut-être créé une ou deux, mais sous-exploitent massivement le potentiel. Une skill bien conçue capture une routine que tu fais 50 fois par an et la rend exécutable par n'importe qui en quelques secondes. Multiplié par 30-50 skills bien conçues, c'est un avantage compétitif durable.</p>
+      <p>Cette formation couvre l'intégralité du sujet : mécanique fondamentale, conception, optimisation, gouvernance d'un portefeuille à l'échelle d'une firme.</p>
+
+      <h2>Structure de la formation</h2>
+      <p>Huit modules progressifs, du fondamental au stratégique. Chaque module est autonome mais l'ordre est conçu pour une montée en compétences cohérente.</p>
+      <p>En complément, trois <strong>fiches pratiques</strong> — des aide-mémoires actionnables que tu peux consulter à la demande sans rerelire les modules : créer une skill from scratch, débugger et améliorer une skill existante, créer une skill avec template Office (PowerPoint ou Excel).</p>
+
+      <div class="callout">
+        <div class="callout-title">Avant de commencer</div>
+        <p>Cette formation suppose que tu maîtrises déjà les bases de Claude (chat, Projects, Artifacts). Si ce n'est pas le cas, suis d'abord la formation Claude générale qui pose le socle nécessaire.</p>
+      </div>
+
+      <div class="chapter-footer">
+        <button class="complete-btn" data-chapter="intro">Marquer comme terminé</button>
+        <div class="footer-nav">
+          <button class="footer-link" disabled style="visibility:hidden"></button>
+          <button class="footer-link next" data-goto="m1">
+            <div class="footer-link-label">Suivant</div>
+            <div class="footer-link-title">Module 1 — Fondamentaux →</div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 1 -->
+    <section class="chapter" id="m1" data-title="Module 1 — Fondamentaux">
+      <div class="eyebrow">Module 1</div>
+      <h1>Fondamentaux</h1>
+      <p class="lead">Avant de plonger dans la conception, comprendre exactement ce qu'est une Skill, comment elle s'intègre dans Claude, et quel est son cycle de vie.</p>
+
+      <h2>Qu'est-ce qu'une Skill, vraiment</h2>
+      <p>Une Skill, c'est <strong>un dossier</strong> contenant au minimum un fichier <code>SKILL.md</code> à la racine, et optionnellement d'autres fichiers (templates, scripts, références).</p>
+      <p>Ce dossier est rendu disponible à Claude. Au début de chaque conversation, Claude reçoit la liste des skills disponibles avec leur <strong>description</strong> — uniquement la description, pas le contenu complet. À chaque message, Claude évalue si une ou plusieurs skills sont pertinentes. Si oui, il <strong>charge</strong> le contenu du SKILL.md correspondant et applique ses instructions.</p>
+
+      <h2>La mécanique en deux temps</h2>
+      <p>Le système fonctionne en deux phases distinctes :</p>
+      <ol>
+        <li><strong>Phase de matching</strong> : Claude lit la description et décide « cette skill est-elle pertinente pour ce que demande l'utilisateur ? » C'est une fonction de classification.</li>
+        <li><strong>Phase d'exécution</strong> : si oui, Claude charge le SKILL.md complet et l'applique comme un brief opérationnel.</li>
+      </ol>
+
+      <h2>Pourquoi le système fonctionne comme ça</h2>
+      <p>Tu pourrais te demander : pourquoi ne pas charger toutes les skills tout le temps ? Réponse : la context window. Chaque skill chargée consomme du context. Si tu en as 30, tu satures avant même de commencer à travailler.</p>
+      <p>Donc le système charge <strong>paresseusement</strong>. Tu peux avoir 100 skills disponibles, seules 1 à 3 seront chargées par conversation, basées sur la pertinence évaluée à partir des descriptions.</p>
+      <p>Conséquence pratique : <strong>la qualité de tes descriptions détermine quelles skills sont effectivement utilisées</strong>. Une skill bien faite mais mal décrite n'existera pas dans la pratique.</p>
+
+      <h2>L'analogie qui clarifie tout</h2>
+      <blockquote>Pense à une bibliothèque universitaire avec un bibliothécaire. Tu rentres et tu dis : « j'aurais besoin de quelque chose sur la valorisation par les multiples ». Le bibliothécaire ne connaît pas le contenu détaillé de chaque livre. Il connaît le titre et le résumé en 4ème de couverture (= la description). À partir de ça, il identifie 2-3 livres pertinents et te les apporte. C'est seulement une fois le livre ouvert que tu accèdes au contenu détaillé (= le corps).</blockquote>
+      <p>La description, c'est la 4ème de couverture. Le corps, c'est le livre. Si la 4ème de couverture est mauvaise, le bibliothécaire n'apporte jamais le bon livre, peu importe la qualité de son contenu.</p>
+
+      <h2>Les types de Skills par origine</h2>
+      <p><strong>Skills publiques</strong> — fournies par Anthropic. Elles couvrent la production de fichiers (docx, pptx, xlsx, pdf), la lecture de fichiers, etc. Tu ne les modifies pas, tu les utilises telles quelles.</p>
+      <p><strong>Skills user</strong> — celles que toi (ou ton équipe) avez packagées. C'est sur celles-ci que tu as la main complète.</p>
+      <p><strong>Skills example</strong> — fournies à titre démonstratif, comme références de design.</p>
+
+      <h2>Le cycle de vie d'une Skill</h2>
+      <ol>
+        <li><strong>Identification du besoin</strong> — tu remarques que tu refais la même tâche à l'identique régulièrement. Si tu fais 3+ fois la même chose, c'est candidat.</li>
+        <li><strong>Conception</strong> — tu écris le SKILL.md.</li>
+        <li><strong>Packaging</strong> — tu mets le dossier en place avec ses ressources éventuelles.</li>
+        <li><strong>Test de déclenchement</strong> — 5-10 conversations qui devraient déclencher, 5-10 qui ne devraient pas.</li>
+        <li><strong>Test de production</strong> — 3-5 inputs réels, validation de la qualité de l'output.</li>
+        <li><strong>Déploiement et observation</strong> — tu rends accessible, tu observes 2-3 semaines.</li>
+        <li><strong>Itération</strong> — corrections sur la base de l'usage réel.</li>
+      </ol>
+
+      <h2>Où vivent les Skills — les trois niveaux</h2>
+      <p><strong>Niveau personnel</strong> — skills attachées à ton compte, personne d'autre ne les voit. Pertinent pour des skills idiosyncratiques ou en phase de test.</p>
+      <p><strong>Niveau organisation / workspace</strong> — skills partagées au niveau de la firme, disponibles à tous les membres. C'est le bon niveau pour les standards.</p>
+      <p><strong>Niveau Project</strong> — skills attachées à un Project spécifique, ne se déclenchent que dans ce contexte.</p>
+      <p>La règle de design : <strong>plus c'est spécifique, plus c'est local</strong>.</p>
+
+      <h2>Ce qu'une Skill n'est PAS</h2>
+      <p><strong>Une Skill n'est pas un Project.</strong> Un Project porte du contexte. Une Skill porte une routine de production.</p>
+      <p><strong>Une Skill n'est pas un prompt template.</strong> Un prompt template, tu le copies-colles. Une Skill se déclenche automatiquement.</p>
+      <p><strong>Une Skill n'est pas un script.</strong> Tu peux inclure des scripts dans une Skill, mais la Skill elle-même est avant tout un brief en markdown.</p>
+
+      <h2>Le critère ultime de qualité</h2>
+      <div class="callout">
+        <div class="callout-title">Le test décisif</div>
+        <p>Une bonne Skill capture une routine que tu fais déjà bien, et la rend exécutable par quelqu'un qui ne sait pas la faire. Si un analyste qui ne connaît rien à ton workflow pourrait, en suivant ce qui est écrit, produire le livrable que tu produirais — c'est une bonne Skill.</p>
+      </div>
+
+      <div class="chapter-footer">
+        <button class="complete-btn" data-chapter="m1">Marquer comme terminé</button>
+        <div class="footer-nav">
+          <button class="footer-link" data-goto="intro">
+            <div class="footer-link-label">← Précédent</div>
+            <div class="footer-link-title">Introduction</div>
+          </button>
+          <button class="footer-link next" data-goto="m2">
+            <div class="footer-link-label">Suivant</div>
+            <div class="footer-link-title">Module 2 — Anatomie du SKILL.md →</div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 2 -->
+    <section class="chapter" id="m2" data-title="Module 2 — Anatomie du SKILL.md">
+      <div class="eyebrow">Module 2</div>
+      <h1>Anatomie du SKILL.md</h1>
+      <p class="lead">Décortiquer le fichier lui-même. Plus simple qu'il n'y paraît, mais chaque élément a une raison d'être qu'il faut comprendre pour ne pas écrire à l'aveugle.</p>
+
+      <h2>Structure de haut niveau</h2>
+      <pre><code>---
+name: my-skill-name
+description: This skill does X. Use when user asks for Y...
+---
+
+# Titre interne
+
+Le corps de la skill, en markdown.
+Conventions, instructions, exemples...</code></pre>
+      <p>Le bloc entre les deux <code>---</code> est le <strong>frontmatter YAML</strong>. Tout ce qui est après le second <code>---</code> est le <strong>corps</strong> en markdown. Cette séparation permet à Claude de lire le frontmatter pour le matching sans charger le corps qui est volumineux.</p>
+
+      <h2>Le frontmatter — décomposition</h2>
+
+      <h3>Le champ <code>name</code></h3>
+      <p>L'identifiant technique de la skill. Règles :</p>
+      <ul>
+        <li><strong>En kebab-case</strong> : minuscules avec tirets. Pas d'espaces, pas d'underscores, pas de majuscules.</li>
+        <li><strong>Court mais explicite</strong> : <code>profile-maker</code> ✅, <code>pm</code> ❌, <code>my-best-skill-for-creating-company-profiles</code> ❌.</li>
+        <li><strong>Stable dans le temps</strong> : une fois en production, ne plus changer.</li>
+        <li><strong>Sans préfixe inutile</strong> : pas de <code>claude-</code>, pas de <code>firme-</code>.</li>
+      </ul>
+
+      <h3>Le champ <code>description</code></h3>
+      <p>C'est <strong>le champ critique</strong>. C'est ce que Claude lit en phase de matching. On y consacre tout le module 3, mais voici déjà les principes structurels :</p>
+      <ul>
+        <li><strong>Une seule chaîne de caractères</strong>, sans formatage markdown spécial.</li>
+        <li><strong>Pas de limite stricte</strong> mais une bonne description fait typiquement 150-400 mots.</li>
+        <li><strong>Structure en trois temps</strong> : ce que fait la skill, quand l'utiliser, quand ne PAS l'utiliser.</li>
+      </ul>
+
+      <h3>Erreurs YAML classiques</h3>
+      <ul>
+        <li><strong>Indentation incorrecte</strong> — tout doit être à la marge gauche du frontmatter.</li>
+        <li><strong>Caractères spéciaux non échappés</strong> — <code>:</code> ou <code>"</code> non échappés peuvent casser le parser.</li>
+        <li><strong>Délimiteurs absents ou erronés</strong> — toujours trois tirets <code>---</code>.</li>
+        <li><strong>Espaces avant les deux-points</strong> — <code>name :</code> est invalide. Toujours <code>name:</code>.</li>
+      </ul>
+
+      <h2>Le corps — vue d'ensemble</h2>
+      <p>Pas de structure imposée, mais un pattern qui marche :</p>
+      <pre><code># Nom lisible de la skill
+
+[Une phrase qui rappelle ce que fait la skill]
+
+## Format de l'output
+[Description structurée du livrable]
+
+## Conventions de style
+[Ton, registre, langue, formatage typographique, do/don't]
+
+## Sources et données à mobiliser
+[Si applicable]
+
+## Exemples
+### Exemple positif
+### Anti-exemple
+
+## Cas limites
+[Comment gérer les inputs partiels, manquants, ambigus]</code></pre>
+      <p>Ce squelette s'adapte selon le type de skill. Une skill courte tient en 50-100 lignes. Une skill complexe peut faire 300-500 lignes. Au-delà, tu as probablement un problème de découpage.</p>
+
+      <h2>L'importance de l'ordre</h2>
+      <p>Dans le corps, l'ordre des sections compte. Claude lit linéairement et donne plus de poids à ce qui vient en premier. L'ordre que je recommande :</p>
+      <ol>
+        <li>Phrase d'identification</li>
+        <li>Format de l'output (LE plus important, en haut)</li>
+        <li>Conventions critiques (ton, langue, registre)</li>
+        <li>Sources / inputs</li>
+        <li>Exemples</li>
+        <li>Cas limites et fallbacks (en bas)</li>
+      </ol>
+
+      <h2>Le piège de la longueur</h2>
+      <p><strong>Trop court</strong> est rare mais existe. Une skill de 20 lignes qui se contente de dire « écris bien et professionnellement » ne capture pas assez de spécificité.</p>
+      <p><strong>Trop long</strong> est très fréquent. Une skill de 600 lignes a généralement de la pédagogie inutile, des justifications de design, des exemples redondants, de la verbosité dans les instructions.</p>
+      <p><strong>Cible saine</strong> : 100-300 lignes pour la majorité des skills.</p>
+
+      <h2>Auto-test rapide d'un SKILL.md</h2>
+      <ul>
+        <li><strong>Test 1</strong> — Le frontmatter parse-t-il ? Validation YAML.</li>
+        <li><strong>Test 2</strong> — Le corps tient-il sans le frontmatter ? Lis uniquement le corps. Les instructions sont-elles claires en elles-mêmes ?</li>
+        <li><strong>Test 3</strong> — La description et le corps se contredisent-ils ?</li>
+        <li><strong>Test 4</strong> — Y a-t-il des doublons ? Une règle mentionnée à plusieurs endroits.</li>
+      </ul>
+
+      <div class="chapter-footer">
+        <button class="complete-btn" data-chapter="m2">Marquer comme terminé</button>
+        <div class="footer-nav">
+          <button class="footer-link" data-goto="m1">
+            <div class="footer-link-label">← Précédent</div>
+            <div class="footer-link-title">Module 1 — Fondamentaux</div>
+          </button>
+          <button class="footer-link next" data-goto="m3">
+            <div class="footer-link-label">Suivant</div>
+            <div class="footer-link-title">Module 3 — L'art du trigger →</div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 3 -->
+    <section class="chapter" id="m3" data-title="Module 3 — L'art du trigger">
+      <div class="eyebrow">Module 3</div>
+      <h1>L'art du trigger</h1>
+      <p class="lead">Le module le plus stratégique de cette formation. La description est ce qui détermine si ta skill existe ou non en pratique. Une skill superbement écrite mais mal décrite n'est jamais utilisée.</p>
+
+      <h2>Ce que fait Claude pendant le matching</h2>
+      <p>Pour bien écrire une description, il faut savoir précisément ce que Claude fait avec. Quand tu envoies un message, Claude reçoit en parallèle ton message ET la liste des descriptions de skills disponibles. Pour chaque skill, il évalue : <em>« est-ce que ce que demande l'utilisateur tombe dans ce que cette skill prend en charge ? »</em></p>
+      <p>Cette évaluation se fait sur trois critères, dans l'ordre :</p>
+      <ol>
+        <li><strong>Match lexical direct</strong> — si la description contient les mots de la requête, c'est un signal fort.</li>
+        <li><strong>Match sémantique</strong> — si la description utilise des concepts proches, signal moyen.</li>
+        <li><strong>Match contextuel</strong> — si le contexte de la conversation suggère un alignement, signal complémentaire.</li>
+      </ol>
+      <p><strong>Implication centrale</strong> : tu optimises ta description pour les trois niveaux, mais surtout pour le premier. Le match lexical est le plus fiable et le plus prévisible.</p>
+
+      <h2>Anatomie d'une bonne description</h2>
+      <p>Une description efficace suit un pattern en quatre temps.</p>
+
+      <h3>Élément 1 — La phrase d'identification</h3>
+      <p>Une seule phrase qui dit ce que produit la skill. Concrète, pas abstraite.</p>
+      <p><strong>Bon</strong> : <em>create company profiles and one-page company summaries in investment-banking style.</em></p>
+      <p><strong>Mauvais</strong> : <em>A skill for handling company-related documentation needs.</em></p>
+      <p>La différence : la première phrase est <strong>livrable-orientée</strong>, la seconde est <strong>fonction-orientée</strong>.</p>
+
+      <h3>Élément 2 — Les triggers explicites</h3>
+      <p>C'est le cœur. Tu listes les phrases types qui doivent déclencher la skill.</p>
+      <blockquote>Use this skill whenever the user asks for a company profile, corporate fact sheet, one-pager, ownership summary, M&A track record, management overview, or banker-ready company text.</blockquote>
+      <p>Trois mécaniques à maîtriser :</p>
+      <ul>
+        <li><strong>Synonymes et variantes lexicales</strong> — couvre toutes les façons de demander la même chose.</li>
+        <li><strong>Verbes d'action</strong> — liste les verbes typiques (« create / draft / write / produce »).</li>
+        <li><strong>Phrases littérales entre guillemets</strong> — ajoute les formulations exactes que tu as vues passer. Très fort poids dans le matching.</li>
+      </ul>
+
+      <h3>Élément 3 — Les contextes implicites</h3>
+      <p>Les utilisateurs ne formulent pas toujours leur demande comme un trigger explicite. Parfois, le contexte dit tout. Capture ces situations :</p>
+      <blockquote>Use this skill even if the user just provides a website URL and says "look at this", "help me draft something", or asks vaguely "what do we need on them" — when the implicit need is a structured profile of a company.</blockquote>
+
+      <h3>Élément 4 — Les signaux négatifs</h3>
+      <p>Crucial et souvent oublié. Tu indiques quand ne PAS utiliser la skill.</p>
+      <blockquote>Do NOT use this skill for full CIM, teaser, or detailed market mapping — these are different deliverables with different formats.</blockquote>
+      <p>Trois types de signaux négatifs utiles :</p>
+      <ul>
+        <li><strong>Skills voisines à éviter</strong> — « Don't use for X (use Y skill instead) ».</li>
+        <li><strong>Cas qui ressemblent mais ne sont pas pertinents</strong>.</li>
+        <li><strong>Domaines hors scope</strong>.</li>
+      </ul>
+
+      <h2>Le test de calibration</h2>
+      <p>Imagine 20 phrases qu'un utilisateur pourrait taper. Pour chacune, demande-toi : <em>cette phrase devrait-elle déclencher ma skill ? Va-t-elle effectivement la déclencher ?</em></p>
+
+      <table>
+        <thead>
+          <tr><th></th><th>Devrait déclencher</th><th>Ne devrait pas</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Va déclencher</strong></td><td>Vrais positifs ✅</td><td>Faux positifs ❌</td></tr>
+          <tr><td><strong>Ne va pas déclencher</strong></td><td>Faux négatifs ❌</td><td>Vrais négatifs ✅</td></tr>
+        </tbody>
+      </table>
+
+      <p><strong>Faux négatifs</strong> (ne se déclenche pas alors qu'elle devrait) — l'utilisateur ne sait pas qu'il aurait dû avoir un meilleur résultat. Erreur silencieuse, donc dangereuse.</p>
+      <p><strong>Faux positifs</strong> (se déclenche à tort) — format inadapté, erreur visible mais moins grave.</p>
+
+      <h2>Anti-patterns mortels</h2>
+      <p><strong>1. La description mode notice</strong> — « This skill creates X. It is well-suited for Y. It produces high-quality outputs. » Tout est descriptif, rien n'est trigger.</p>
+      <p><strong>2. Les triggers trop génériques</strong> — « Use when user asks for help with documents. » Trop large, faux positifs en cascade.</p>
+      <p><strong>3. Le mélange description / instruction</strong> — instructions de format dans la description. Pollution.</p>
+      <p><strong>4. La description trop longue</strong> — au-delà de 400-500 mots, le signal se dilue.</p>
+      <p><strong>5. Pas de signaux négatifs</strong> — tu listes 8 synonymes mais tu ne dis jamais ce qui est exclu.</p>
+      <p><strong>6. Le jargon non expliqué</strong> — « CIM, DD memo » sans contexte.</p>
+      <p><strong>7. Les modaux faibles</strong> — « sometimes when the user might want... ». Affaiblit le signal.</p>
+
+      <h2>La règle du 80/20</h2>
+      <ol>
+        <li><strong>80% de l'impact</strong> : phrase d'identification claire + 5-10 triggers explicites + signaux négatifs.</li>
+        <li><strong>15% de l'impact</strong> : phrases entre guillemets, multi-langue, contextes implicites.</li>
+        <li><strong>5% de l'impact</strong> : raffinements stylistiques, méta-info.</li>
+      </ol>
+
+      <div class="chapter-footer">
+        <button class="complete-btn" data-chapter="m3">Marquer comme terminé</button>
+        <div class="footer-nav">
+          <button class="footer-link" data-goto="m2">
+            <div class="footer-link-label">← Précédent</div>
+            <div class="footer-link-title">Module 2 — Anatomie du SKILL.md</div>
+          </button>
+          <button class="footer-link next" data-goto="m4">
+            <div class="footer-link-label">Suivant</div>
+            <div class="footer-link-title">Module 4 — Le corps opérationnel →</div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 4 -->
+    <section class="chapter" id="m4" data-title="Module 4 — Le corps opérationnel">
+      <div class="eyebrow">Module 4</div>
+      <h1>Le corps opérationnel</h1>
+      <p class="lead">Ce que Claude lit après s'être déclenché. La description t'apporte le bon utilisateur ; le corps détermine la qualité de ce qu'il reçoit.</p>
+
+      <h2>Le changement de mode mental</h2>
+      <p>Quand tu rédiges la description, tu écris pour un classifieur. Court, dense, mots-clés.</p>
+      <p>Quand tu rédiges le corps, tu écris pour un exécutant — comme tu briefferais un analyste qui doit produire ce livrable. Tu lui donnes le quoi, le comment, les conventions, les exemples.</p>
+      <p>Test rapide : si ton corps commence par <em>« Cette skill permet de produire... »</em> — c'est mauvais. Si ton corps commence par <em>« Pour produire un profil, suivre la structure suivante : »</em> — c'est bon.</p>
+
+      <h2>L'architecture canonique</h2>
+      <pre><code># [Titre lisible]
+
+[1-2 phrases de rappel]
+
+## Output
+[Description précise du livrable]
+
+## Conventions
+[Règles transversales : ton, langue, format]
+
+## Inputs requis et optionnels
+
+## Process
+[Si applicable]
+
+## Exemples
+[1-2 exemples positifs + 1 anti-exemple]
+
+## Cas limites
+[Comportement face aux inputs incomplets, ambigus, hors scope]</code></pre>
+
+      <h2>La section Output — le cœur du corps</h2>
+      <p>Tu dois passer le plus de temps sur cette section.</p>
+
+      <h3>Spécification structurelle</h3>
+      <p><strong>Bon</strong> :</p>
+      <pre><code>## Output
+
+A one-page company profile structured as follows:
+
+1. **Header** — company name, founded year, HQ location, website
+2. **Snapshot** — 2-3 sentences describing what the company does
+3. **Key figures** — revenue, EBITDA, headcount, growth (last 3 years if available)
+4. **Ownership** — current shareholders with % stake
+5. **Management** — top 3-5 executives with role and tenure
+6. **Recent transactions** — last 3 corporate events
+7. **Sources** — bulleted list of sources used
+
+Total length: max 1 page (~500 words).</code></pre>
+
+      <p><strong>Mauvais</strong> : « The skill should produce a comprehensive yet concise profile of the company, covering all the key elements an investment banker would need. »</p>
+
+      <h3>Spécification de longueur</h3>
+      <p>Sois explicite. Trois niveaux de précision possibles :</p>
+      <ul>
+        <li><strong>Niveau 1 (vague)</strong> : « Keep it concise »</li>
+        <li><strong>Niveau 2 (moyen)</strong> : « Around 1 page »</li>
+        <li><strong>Niveau 3 (précis)</strong> : « 400-600 words total, with each section under 100 words »</li>
+      </ul>
+      <p>Va systématiquement au niveau 3 quand c'est possible. Claude calibre nettement mieux avec des bornes chiffrées.</p>
+
+      <h2>La section Conventions</h2>
+
+      <h3>Conventions de ton</h3>
+      <pre><code>**Ton** : factuel, neutre, banker-ready. No marketing language.
+
+**Avoid** : "leading", "innovative", "best-in-class", "world-class".
+
+**Prefer** : specific facts with sources. "Generated €120m revenue 
+in 2024 (annual report)" rather than "leader in its market".</code></pre>
+
+      <h3>Conventions de format typographique</h3>
+      <pre><code>**Format**
+- Currency: write as "€120m", not "120 million euros"
+- Approximate figures: use "c." not "~"
+- Years: "FY24" for fiscal years, "2024" for calendar
+- Percentages: "12%" not "12.0%" unless precision required
+- Dates: "March 2024" not "03/2024"</code></pre>
+
+      <h2>La section Process</h2>
+      <p>Pour les skills à plusieurs étapes :</p>
+      <pre><code>## Process
+
+1. **Input parsing** — identify the company. If a URL is given, 
+   fetch and read the homepage + about page.
+
+2. **Source gathering** — search for: corporate registry data, 
+   recent press releases, LinkedIn for management, latest annual 
+   report if listed.
+
+3. **Data validation** — cross-check key figures across sources. 
+   Flag discrepancies in the Sources section.
+
+4. **Drafting** — produce the profile following the Output structure.
+
+5. **Self-review** — before finalizing, check: (i) all sections 
+   filled, (ii) sources cited, (iii) language conventions respected.</code></pre>
+
+      <h2>La section Exemples</h2>
+      <p>Les exemples ont un poids massif. Claude les utilise comme <strong>gabarit</strong> beaucoup plus que comme illustration.</p>
+
+      <h3>L'anti-exemple — le levier sous-utilisé</h3>
+      <p>L'anti-exemple est plus puissant que l'exemple positif pour corriger des dérives.</p>
+      <pre><code>## Anti-exemple — à NE PAS reproduire
+
+**ABC Corp** — Leading European manufacturer of cutting-edge sensors,
+recognized as a market innovator with strong growth prospects.
+
+Why this is bad:
+- "Leading", "cutting-edge", "innovator" are marketing fluff
+- No concrete figures, no sources cited
+- No structure</code></pre>
+
+      <h2>La section Cas limites</h2>
+      <pre><code>## Cas limites
+
+**Input partiel** : if only the company name is given without 
+website or description, attempt online search. If results are 
+ambiguous, ask the user before proceeding.
+
+**Données indisponibles** : if no reliable financial data is 
+available, produce the profile with available data and explicitly 
+flag missing sections as "Data not publicly available".
+
+**Conflit entre sources** : present both with their respective 
+sources. Do not arbitrate silently.
+
+**Demande hors-périmètre** : explain the scope and suggest the 
+appropriate alternative skill.</code></pre>
+
+      <h2>Patterns avancés</h2>
+      <p><strong>Pattern 1 — La hiérarchie de priorités explicite.</strong> Quand plusieurs règles peuvent entrer en conflit, ordonne-les.</p>
+      <p><strong>Pattern 2 — Les checkpoints internes.</strong> Pour les skills longues, force Claude à valider avant livraison via une checklist.</p>
+      <p><strong>Pattern 3 — Les escape hatches.</strong> Permets explicitement à Claude de refuser de produire si les conditions ne sont pas réunies.</p>
+
+      <h2>Anti-patterns du corps</h2>
+      <ul>
+        <li><strong>Le corps qui réplique la description</strong> — 30% d'attention sur du redondant.</li>
+        <li><strong>Les instructions tautologiques</strong> — « Always produce a high-quality profile. »</li>
+        <li><strong>La pédagogie inutile</strong> — « It's important to understand that... »</li>
+        <li><strong>Les exemples non commentés</strong> — Claude voit le résultat mais pas la logique.</li>
+        <li><strong>L'absence de cas limites</strong> — la skill marche en démo, casse en production.</li>
+        <li><strong>Les contradictions silencieuses</strong> — deux règles incompatibles sans hiérarchie.</li>
+      </ul>
+
+      <div class="chapter-footer">
+        <button class="complete-btn" data-chapter="m4">Marquer comme terminé</button>
+        <div class="footer-nav">
+          <button class="footer-link" data-goto="m3">
+            <div class="footer-link-label">← Précédent</div>
+            <div class="footer-link-title">Module 3 — L'art du trigger</div>
+          </button>
+          <button class="footer-link next" data-goto="m5">
+            <div class="footer-link-label">Suivant</div>
+            <div class="footer-link-title">Module 5 — Skills avec ressources →</div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 5 -->
+    <section class="chapter" id="m5" data-title="Module 5 — Skills avec ressources">
+      <div class="eyebrow">Module 5</div>
+      <h1>Skills avec ressources</h1>
+      <p class="lead">Pour les skills complexes, le SKILL.md ne suffit pas. Tu as besoin de fichiers annexes — templates, références, scripts. Ce module couvre quand et comment les utiliser.</p>
+
+      <h2>Quand utiliser des ressources</h2>
+      <p>Trois critères qui justifient la séparation.</p>
+      <p><strong>Critère 1 — Volume.</strong> Si une donnée fait plus de 50 lignes, sors-la du SKILL.md.</p>
+      <p><strong>Critère 2 — Réutilisabilité.</strong> Si plusieurs skills utilisent la même donnée, sors-la pour avoir une source unique.</p>
+      <p><strong>Critère 3 — Maintenance différenciée.</strong> Si une donnée évolue à un rythme différent du reste, sépare-la.</p>
+
+      <h2>Architecture-type</h2>
+      <pre><code>my-skill/
+├── SKILL.md                    # le brief principal
+├── templates/
+│   ├── output_template.md      # la structure du livrable
+│   └── slide_template.pptx     # un fichier binaire de base
+├── references/
+│   ├── style_guide.md          # conventions typographiques
+│   ├── sector_definitions.md   # définitions sectorielles
+│   └── good_examples.md        # exemples annotés
+└── scripts/
+    ├── helper.py               # script de génération
+    └── validator.py            # script de validation</code></pre>
+
+      <h2>Comment référencer depuis le SKILL.md</h2>
+      <p>Le SKILL.md ne charge pas automatiquement les ressources. Il dit à Claude où elles sont et quand les consulter.</p>
+
+      <h3>Pattern de référence simple</h3>
+      <pre><code>## Conventions de style
+
+Pour les détails typographiques (polices, tailles, espacements), 
+consulter `references/style_guide.md`.
+
+Pour la structure exacte du livrable, suivre le template fourni 
+dans `templates/output_template.md`.</code></pre>
+
+      <h3>Pattern de référence conditionnelle</h3>
+      <pre><code>## Sources à consulter selon le secteur
+
+- Pour des cibles **françaises** : référer à `references/fr_pe_landscape.md`
+- Pour des cibles **DACH** : référer à `references/dach_landscape.md`
+- Pour des cibles **UK** : référer à `references/uk_landscape.md`
+
+Ne charger qu'un seul fichier de référence selon le scope géographique.</code></pre>
+
+      <h2>Templates — les bons usages</h2>
+      <p><strong>Usage 1 — Template structurel (markdown)</strong>. Tu décris la structure du livrable directement dans un fichier markdown qui sert de gabarit. Plus puissant que 30 lignes d'instructions parce qu'il <strong>montre</strong> plutôt qu'<strong>explique</strong>.</p>
+      <p><strong>Usage 2 — Template binaire (PowerPoint, Word, Excel)</strong>. Pour les livrables Office, tu fournis un fichier binaire qui sert de base. Tu sépares <em>la forme</em> (verrouillée dans le template) de <em>le contenu</em> (variable selon l'input).</p>
+      <p><strong>Usage 3 — Template multi-sections</strong>. Pour les livrables longs, tu peux séparer la structure en plusieurs templates partiels.</p>
+
+      <h2>References — les bons usages</h2>
+      <p><strong>Usage 1 — Glossaires et définitions</strong>.</p>
+      <p><strong>Usage 2 — Catalogues et listings</strong> (ex : liste de PE actifs par géographie).</p>
+      <p><strong>Usage 3 — Exemples annotés détaillés</strong>. Différent des exemples du SKILL.md (qui doivent être courts) — ici tu peux mettre des exemples longs avec annotations exhaustives.</p>
+
+      <h2>Scripts — quand le code entre en jeu</h2>
+      <p><strong>Cas 1 — Transformation de données</strong>. Tu as un input Excel, tu dois en extraire des données structurées. Un script Python est plus fiable qu'une instruction markdown.</p>
+      <p><strong>Cas 2 — Génération de fichier complexe</strong>. Pour produire un PowerPoint avec un layout précis, un graph spécifique, un script Python qui prend des paramètres en input.</p>
+      <p><strong>Cas 3 — Validation</strong>. Tu produis un output, et tu veux qu'un script vérifie qu'il respecte les conventions avant de te le livrer.</p>
+
+      <h2>Bonnes pratiques</h2>
+      <ul>
+        <li><strong>Documenter chaque ressource</strong> — en-tête avec purpose, mainteneur, date de mise à jour.</li>
+        <li><strong>Versioning manuel</strong> pour les ressources sensibles.</li>
+        <li><strong>Référencer plutôt que dupliquer</strong>.</li>
+        <li><strong>Tester chaque ressource isolément</strong> avant intégration.</li>
+        <li><strong>Limiter le nombre de ressources</strong> — cible 0-7 par skill.</li>
+      </ul>
+
+      <h2>La règle du compromis</h2>
+      <div class="callout">
+        <div class="callout-title">Quand inline, quand externe</div>
+        <p><strong>Ressource &lt; 20 lignes</strong> : inline dans le SKILL.md.<br>
+        <strong>Ressource 20-50 lignes</strong> : selon la spécificité.<br>
+        <strong>Ressource &gt; 50 lignes</strong> : externalise.<br>
+        Et toujours : si tu ne sais pas, garde inline. Tu pourras toujours externaliser plus tard.</p>
+      </div>
+
+      <div class="chapter-footer">
+        <button class="complete-btn" data-chapter="m5">Marquer comme terminé</button>
+        <div class="footer-nav">
+          <button class="footer-link" data-goto="m4">
+            <div class="footer-link-label">← Précédent</div>
+            <div class="footer-link-title">Module 4 — Le corps opérationnel</div>
+          </button>
+          <button class="footer-link next" data-goto="m6">
+            <div class="footer-link-label">Suivant</div>
+            <div class="footer-link-title">Module 6 — Typologie des Skills →</div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 6 -->
+    <section class="chapter" id="m6" data-title="Module 6 — Typologie des Skills">
+      <div class="eyebrow">Module 6</div>
+      <h1>Typologie des Skills</h1>
+      <p class="lead">Toutes les skills ne se construisent pas de la même manière. Cinq familles à distinguer, chacune avec sa logique propre, ses patterns, ses pièges.</p>
+
+      <h2>Vue d'ensemble</h2>
+      <table>
+        <thead>
+          <tr><th>Type</th><th>Fonction</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Production atomique</strong></td><td>Transformer un input en un livrable formaté</td></tr>
+          <tr><td><strong>Processus</strong></td><td>Orchestrer plusieurs étapes vers un résultat</td></tr>
+          <tr><td><strong>Validation</strong></td><td>Vérifier qu'un output respecte des règles</td></tr>
+          <tr><td><strong>Transformation</strong></td><td>Modifier un input en gardant sa nature</td></tr>
+          <tr><td><strong>Orchestration</strong></td><td>Coordonner d'autres skills ou outils</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Type 1 — Production atomique</h2>
+      <p><strong>Définition</strong> : tu donnes un input, tu obtiens un livrable formaté. Une seule passe, pas d'orchestration externe.</p>
+      <p><strong>Caractéristiques</strong> : output fortement spécifié, input simple, processus interne linéaire.</p>
+      <p><strong>Patterns</strong> : spec d'output dominante (50-70% du SKILL.md), template binaire ou markdown, conventions strictes, cas limites bien définis.</p>
+      <p><strong>Anti-pattern principal</strong> : le mélange production / processus. Si tu glisses des étapes complexes dans une skill atomique, elle devient lente et imprévisible.</p>
+      <p><strong>Quand l'utiliser</strong> : livrable répétitif au format imposé. Profil de société, fiche investisseur, slide intro.</p>
+
+      <h2>Type 2 — Processus</h2>
+      <p><strong>Définition</strong> : la skill orchestre plusieurs étapes vers un résultat. La valeur est dans la rigueur du processus.</p>
+      <p><strong>Caractéristiques</strong> : output structuré mais variable, processus séquentiel et explicite, input souvent complexe.</p>
+      <p><strong>Patterns</strong> : section Process dominante, checkpoints internes à chaque étape, découpage par responsabilité, outputs intermédiaires explicites.</p>
+      <p><strong>Anti-pattern principal</strong> : le processus implicite. Tu décris l'output mais laisses Claude inventer le chemin.</p>
+      <p><strong>Quand l'utiliser</strong> : routine multi-étapes que tu refais régulièrement. Briefing matinal, kickoff de mandat, consolidation Q&A.</p>
+
+      <h2>Type 3 — Validation</h2>
+      <p><strong>Définition</strong> : tu donnes un output, la skill vérifie qu'il respecte des règles et te liste les violations. Pas de production.</p>
+      <p><strong>Patterns</strong> : checklist exhaustive, sévérité par règle (blocking / major / minor), format de rapport standardisé.</p>
+      <p><strong>Anti-patterns</strong> : la skill validation qui produit (confusion), validation subjective (« vérifie que c'est professionnel »), pas de sévérité.</p>
+      <p><strong>Quand l'utiliser</strong> : standard de qualité à automatiser. Avant livraison client, avant publication.</p>
+      <div class="callout warn">
+        <div class="callout-title">Famille la plus sous-utilisée</div>
+        <p>Si ton portefeuille n'a aucune skill validation, c'est un signal de manque. Une skill validation par catégorie de livrable peut drastiquement réduire les retours.</p>
+      </div>
+
+      <h2>Type 4 — Transformation</h2>
+      <p><strong>Définition</strong> : tu donnes un texte, la skill le modifie en gardant sa nature. Email → email, slide → slide.</p>
+      <p><strong>Patterns</strong> : préservation de l'intent (règle d'or), conservation maximale (modifier le minimum), diff visible, détection des intouchables.</p>
+      <p><strong>Anti-pattern principal</strong> : la transformation invasive. Claude récrit tout, l'auteur ne reconnaît plus son texte.</p>
+      <p><strong>Quand l'utiliser</strong> : amélioration de contenu existant. Email, slide, paragraphe, mémo.</p>
+
+      <h2>Type 5 — Orchestration</h2>
+      <p><strong>Définition</strong> : la skill ne produit pas elle-même un livrable. Elle pilote d'autres skills, d'autres outils, ou guide l'utilisateur.</p>
+      <p><strong>Patterns</strong> : diagnostic explicite avant action, format de sortie standardisé, renvoi vers d'autres ressources, limitation explicite du périmètre.</p>
+      <p><strong>Anti-pattern principal</strong> : la skill orchestration qui produit aussi. Le scope se dissout.</p>
+      <p><strong>Quand l'utiliser</strong> : capturer une capacité à architecturer un workflow.</p>
+
+      <h2>Comment identifier le type d'une skill</h2>
+      <p>Si tu hésites :</p>
+      <ol>
+        <li><strong>Quel est l'output ?</strong> Livrable formaté → type 1. Brief / plan → type 5. Rapport de validation → type 3. Version améliorée → type 4.</li>
+        <li><strong>Plusieurs étapes explicites ?</strong> Oui, et le résultat dépend du chemin → type 2.</li>
+        <li><strong>Produit ou audite ?</strong> Audite → type 3.</li>
+        <li><strong>Modifie ou crée ?</strong> Modifie → type 4. Crée → autres types.</li>
+      </ol>
+
+      <h2>Stratégie de portefeuille</h2>
+      <p>Pour un portefeuille équilibré :</p>
+      <ul>
+        <li><strong>Production atomique</strong> — environ 40%</li>
+        <li><strong>Transformation</strong> — environ 25%</li>
+        <li><strong>Processus</strong> — environ 20%</li>
+        <li><strong>Validation</strong> — environ 10%</li>
+        <li><strong>Orchestration</strong> — environ 5%</li>
+      </ul>
+
+      <div class="chapter-footer">
+        <button class="complete-btn" data-chapter="m6">Marquer comme terminé</button>
+        <div class="footer-nav">
+          <button class="footer-link" data-goto="m5">
+            <div class="footer-link-label">← Précédent</div>
+            <div class="footer-link-title">Module 5 — Skills avec ressources</div>
+          </button>
+          <button class="footer-link next" data-goto="m7">
+            <div class="footer-link-label">Suivant</div>
+            <div class="footer-link-title">Module 7 — Optimisation et debugging →</div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 7 -->
+    <section class="chapter" id="m7" data-title="Module 7 — Optimisation et debugging">
+      <div class="eyebrow">Module 7</div>
+      <h1>Optimisation et debugging</h1>
+      <p class="lead">Une skill mise en production rate rarement de façon catastrophique. Elle dérive lentement. Ce module donne la méthode pour diagnostiquer, mesurer, et itérer.</p>
+
+      <h2>La métrique implicite</h2>
+      <p>Une skill se juge sur trois axes :</p>
+      <ul>
+        <li><strong>Précision du déclenchement</strong> — quand elle devrait, elle se déclenche ; quand elle ne devrait pas, elle ne le fait pas.</li>
+        <li><strong>Qualité de l'output</strong> — le livrable est conforme à la spec, utilisable sans retouche majeure.</li>
+        <li><strong>Stabilité dans le temps</strong> — la qualité ne dérive pas après plusieurs semaines.</li>
+      </ul>
+
+      <h2>Les quatre symptômes typiques</h2>
+
+      <h3>Symptôme 1 — La skill ne se déclenche pas</h3>
+      <p><strong>Zone du problème</strong> : la description.</p>
+      <p><strong>Causes</strong> : triggers absents, description trop courte, phrases utilisateur non couvertes, concurrence avec une autre skill.</p>
+      <p><strong>Optimisation</strong> : ajouter des phrases littérales utilisées, enrichir les synonymes, ajouter des contextes implicites.</p>
+
+      <h3>Symptôme 2 — La skill se déclenche à tort</h3>
+      <p><strong>Zone du problème</strong> : la description.</p>
+      <p><strong>Causes</strong> : triggers trop larges, absence de signaux négatifs, ressemblance excessive avec une skill voisine.</p>
+      <p><strong>Optimisation</strong> : restreindre les triggers génériques, ajouter des signaux négatifs explicites.</p>
+
+      <h3>Symptôme 3 — L'output est incohérent</h3>
+      <p><strong>Zone du problème</strong> : le corps.</p>
+      <p><strong>Causes</strong> : spec d'output floue, conventions implicites, exemples insuffisants, cas limites non couverts, contradictions internes.</p>
+      <p><strong>Optimisation</strong> : ajouter les règles manquantes, renforcer Output et Conventions, ajouter un anti-exemple sur la dérive.</p>
+
+      <h3>Symptôme 4 — La skill marche en démo, casse en production</h3>
+      <p><strong>Zone du problème</strong> : les cas limites + le scope.</p>
+      <p><strong>Causes</strong> : inputs réels plus variés que prévus, cas limites non anticipés.</p>
+      <p><strong>Optimisation</strong> : étendre la section Cas limites, ajouter des escape hatches, restreindre le scope si nécessaire.</p>
+
+      <h2>La méthode de test à trois passes</h2>
+
+      <h3>Passe 1 — Test de matching</h3>
+      <p>Génère 20 phrases utilisateur : 10 qui devraient déclencher, 10 qui ne devraient pas. Lance les conversations. Calcule taux de vrais positifs et faux positifs.</p>
+      <p><strong>Cibles</strong> : VP &gt; 80%, FP &lt; 10%.</p>
+
+      <h3>Passe 2 — Test de production</h3>
+      <p>Sélectionne 5 cas réels. Évalue chaque output sur : conformité de structure, longueur, ton, format typographique, sources, pas d'invention.</p>
+      <p><strong>Cible</strong> : conformité &gt; 90%.</p>
+
+      <h3>Passe 3 — Test de robustesse</h3>
+      <p>Construis 5 cas adverses : input partiel, contradictoire, hors scope, ambigu, vide. Observe : la skill gère-t-elle proprement ou produit-elle du bancal ?</p>
+      <p><strong>Cible</strong> : aucun cas où elle produit silencieusement du faux.</p>
+
+      <h2>Le journal de skill</h2>
+      <p>Pour les skills à fort enjeu, mets en place un journal — un fichier markdown qui trace l'évolution.</p>
+      <pre><code># Journal — profile-text-maker
+
+## 2026-04-15 — v1.0 (initial)
+Première mise en production.
+
+## 2026-04-22 — v1.1
+Observation : la skill se déclenche aussi pour des demandes de teaser. 
+Ajout de signaux négatifs explicites.
+
+## 2026-05-03 — v1.2
+Observation : sur les sociétés non françaises, échec. Ajout d'un 
+trigger contextuel sur la géographie.</code></pre>
+
+      <h2>L'erreur stratégique à éviter</h2>
+      <div class="callout warn">
+        <div class="callout-title">Toucher la mauvaise zone</div>
+        <p>L'erreur la plus fréquente : toucher au corps quand le problème est dans la description, et inversement. Si la skill ne se déclenche pas, ajouter du contenu dans le corps ne sert à rien — Claude ne le lit pas tant qu'elle n'est pas matchée. Avant chaque optimisation, identifie clairement le symptôme et la zone correspondante.</p>
+      </div>
+
+      <h2>Quand abandonner ou refondre</h2>
+      <ul>
+        <li><strong>Le SKILL.md fait plus de 500 lignes</strong> et tu n'as toujours pas couvert les cas limites — découpe en plusieurs skills.</li>
+        <li><strong>Tu as itéré 5 fois sur la description</strong> et le matching reste erratique — le scope n'est pas définissable lexicalement.</li>
+        <li><strong>La skill est utilisée moins de 5 fois par mois</strong> — elle ne mérite pas l'effort de maintenance.</li>
+      </ul>
+
+      <h2>Le rythme d'optimisation recommandé</h2>
+      <ul>
+        <li><strong>Semaine 1-2 après mise en production</strong> : observation passive, journal, pas d'optimisation.</li>
+        <li><strong>Semaine 3</strong> : première passe d'optimisation sur les patterns récurrents.</li>
+        <li><strong>Mois 2-3</strong> : itérations ponctuelles à chaque nouveau cas limite.</li>
+        <li><strong>Tous les 6 mois</strong> : revue complète, trois passes de test.</li>
+        <li><strong>Tous les 12 mois</strong> : refonte si nécessaire.</li>
+      </ul>
+
+      <div class="chapter-footer">
+        <button class="complete-btn" data-chapter="m7">Marquer comme terminé</button>
+        <div class="footer-nav">
+          <button class="footer-link" data-goto="m6">
+            <div class="footer-link-label">← Précédent</div>
+            <div class="footer-link-title">Module 6 — Typologie des Skills</div>
+          </button>
+          <button class="footer-link next" data-goto="m8">
+            <div class="footer-link-label">Suivant</div>
+            <div class="footer-link-title">Module 8 — Stratégie firme →</div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 8 -->
+    <section class="chapter" id="m8" data-title="Module 8 — Stratégie firme">
+      <div class="eyebrow">Module 8</div>
+      <h1>Stratégie firme</h1>
+      <p class="lead">Comment construire un portefeuille de skills qui scale à 50, 100, 200 skills sans devenir un chaos. Comment partager, gouverner, déployer.</p>
+
+      <h2>Le saut conceptuel</h2>
+      <p>Une skill isolée se conçoit en pensant à un livrable. Un portefeuille de skills se conçoit en pensant à <strong>un système</strong>. Trois changements de perspective :</p>
+      <ul>
+        <li>Tu n'optimises plus skill par skill, tu optimises le portefeuille.</li>
+        <li>La maintenance devient un sujet à part entière.</li>
+        <li>L'adoption devient le nerf de la guerre.</li>
+      </ul>
+
+      <h2>Le portefeuille idéal — six couches</h2>
+      <ol>
+        <li><strong>Standards firme</strong> (5-10 skills) — conventions firme, les piliers.</li>
+        <li><strong>Production atomique</strong> (15-25 skills) — livrables récurrents.</li>
+        <li><strong>Transformation</strong> (5-10 skills) — skills de polishing.</li>
+        <li><strong>Processus</strong> (5-10 skills) — workflows orchestrés.</li>
+        <li><strong>Validation</strong> (3-5 skills) — audits avant livraison.</li>
+        <li><strong>Orchestration</strong> (2-5 skills) — skills méta.</li>
+      </ol>
+      <p><strong>Total cible</strong> : 40-65 skills. En dessous de 30, sous-développé. Au-dessus de 80, ingérable.</p>
+
+      <h2>La règle du 80/20 d'usage</h2>
+      <p><strong>80% du volume d'usage</strong> sera concentré sur <strong>20% des skills</strong>. Cette distribution est saine. Tu construis pour deux audiences distinctes : les skills quotidiennes pour l'usage de masse, les skills spécialisées pour les moments où elles sauvent une heure.</p>
+
+      <h2>La gouvernance — trois questions à trancher</h2>
+
+      <h3>Qui peut créer des skills firme ?</h3>
+      <p><strong>Modèle hybride recommandé</strong> : n'importe qui peut créer au niveau personnel ou Project. Pour passer au niveau firme, validation par un comité.</p>
+
+      <h3>Qui peut modifier les skills firme ?</h3>
+      <p><strong>Modèle propriétaire</strong> : chaque skill firme a un owner identifié, et seul l'owner modifie. Si l'owner part, propriété transférée explicitement.</p>
+
+      <h3>Comment résout-on les conflits ?</h3>
+      <p>Trois résolutions : <strong>fusion</strong> (en une skill plus large), <strong>spécialisation</strong> (signaux négatifs mutuels), <strong>suppression</strong> (de la moins utilisée).</p>
+
+      <h2>L'adoption — le travail souvent oublié</h2>
+      <p>Construire les skills est 30% du travail. Les faire adopter est 70%.</p>
+
+      <h3>Les trois phases d'adoption</h3>
+      <ul>
+        <li><strong>Phase 1 — Lancement (semaines 1-4)</strong> : présentation, sessions d'équipe, identification d'ambassadeurs.</li>
+        <li><strong>Phase 2 — Consolidation (mois 2-3)</strong> : points hebdomadaires, itérations, identification des skills non adoptées.</li>
+        <li><strong>Phase 3 — Routine (mois 4+)</strong> : usage autonome, canal de retour, revue trimestrielle.</li>
+      </ul>
+
+      <h3>Les freins typiques</h3>
+      <ol>
+        <li><strong>Méconnaissance</strong> — solution : catalogue accessible.</li>
+        <li><strong>Difficulté à invoquer</strong> — solution : enrichir les triggers.</li>
+        <li><strong>Output non conforme aux attentes locales</strong> — solution : panel représentatif avant publication.</li>
+        <li><strong>Coût d'apprentissage perçu</strong> — solution : design qui marche avec un prompt minimal.</li>
+        <li><strong>« Ça ne marche pas pour mon cas »</strong> — solution : couvrir les cas limites + communiquer le scope.</li>
+        <li><strong>Résistance culturelle</strong> — solution : ne pas forcer, laisser les ambassadeurs faire briller l'usage.</li>
+      </ol>
+
+      <h2>La pyramide par niveau d'usage</h2>
+      <ul>
+        <li><strong>Niveau 1 — Skills firme</strong> (5-15) : accessibles à tous, validation comité, owner identifié.</li>
+        <li><strong>Niveau 2 — Skills équipe</strong> (10-25) : sectorielles, géographiques, fonctionnelles.</li>
+        <li><strong>Niveau 3 — Skills personnelles</strong> : sans limite, le bac à sable.</li>
+        <li><strong>Niveau 4 — Skills mandat</strong> : attachées à un Project, vie courte.</li>
+      </ul>
+      <p>Une skill nait au niveau personnel, monte au niveau équipe si adoptée, puis au niveau firme si validée. Mouvement vivant essentiel — un portefeuille figé est un portefeuille mort.</p>
+
+      <h2>Les rituels de maintenance</h2>
+      <ul>
+        <li><strong>Hebdomadaire (owner)</strong> — 15 min : lecture des retours, notes des cas problématiques.</li>
+        <li><strong>Mensuel (équipe)</strong> — 30 min : skills utilisées, problèmes, nouveaux besoins.</li>
+        <li><strong>Trimestriel (comité firme)</strong> — 90 min : revue stratégique, promotions, conflits.</li>
+        <li><strong>Annuel</strong> — refonte complète, archivage, fusions.</li>
+      </ul>
+
+      <h2>Les indicateurs à suivre</h2>
+      <ol>
+        <li>Nombre de skills actives par couche (équilibre).</li>
+        <li>Taux d'usage par skill (déclenchements/semaine).</li>
+        <li>Taux de satisfaction (qualitatif via canal de retour).</li>
+        <li>Nombre de modifications par mois et par skill (stabilité).</li>
+        <li>Nombre de nouvelles skills par trimestre (vitalité).</li>
+      </ol>
+
+      <h2>Trajectoire de déploiement-type (12-18 mois)</h2>
+      <ul>
+        <li><strong>Mois 1-2 — Fondations</strong> : 5-7 skills firme initiales sur les cas à très haut ROI.</li>
+        <li><strong>Mois 3-6 — Adoption</strong> : itérations, canal de retour, 10-15 skills firme actives.</li>
+        <li><strong>Mois 6-12 — Maturation</strong> : gouvernance structurée, skills équipe, 25-40 skills au total.</li>
+        <li><strong>Mois 12-18 — Optimisation</strong> : refonte annuelle, investissement validation, 40-60 skills.</li>
+      </ul>
+
+      <h2>Anti-patterns à l'échelle</h2>
+      <ul>
+        <li><strong>La course aux skills</strong> — quantité au détriment de la qualité.</li>
+        <li><strong>La rigidité bureaucratique</strong> — processus de validation lourd qui éteint l'innovation.</li>
+        <li><strong>L'orphelinat</strong> — owners absents, skills obsolètes maintenues en production.</li>
+      </ul>
+
+      <h2>Le ROI à mesurer</h2>
+      <p>Trois métriques qui parlent en environnement IB :</p>
+      <ol>
+        <li><strong>Temps économisé par skill</strong> × volume mensuel × effectif → centaines d'heures par mois.</li>
+        <li><strong>Qualité ressentie</strong> via enquête trimestrielle.</li>
+        <li><strong>Nouveaux livrables produits</strong> — choses non produites avant parce que trop coûteuses.</li>
+      </ol>
+
+      <div class="callout">
+        <div class="callout-title">Le mot final</div>
+        <p>Les firmes qui réussissent ce déploiement n'ont pas forcément les meilleures skills individuelles. Elles ont la meilleure discipline de système : gouvernance, maintenance, adoption, mesure. À l'inverse, celles qui échouent n'échouent pas par manque de talent technique — elles échouent par sur-promesse, par sous-investissement dans l'adoption, par négligence de la maintenance.</p>
+      </div>
+
+      <div class="chapter-footer">
+        <button class="complete-btn" data-chapter="m8">Marquer comme terminé</button>
+        <div class="footer-nav">
+          <button class="footer-link" data-goto="m7">
+            <div class="footer-link-label">← Précédent</div>
+            <div class="footer-link-title">Module 7 — Optimisation et debugging</div>
+          </button>
+          <button class="footer-link next" data-goto="f1">
+            <div class="footer-link-label">Suivant — Fiche pratique</div>
+            <div class="footer-link-title">Fiche 1 — Créer une skill →</div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FICHE 1 -->
+    <section class="chapter" id="f1" data-title="Fiche 1 — Créer une skill">
+      <div class="eyebrow fiche-tag">Fiche pratique 1</div>
+      <h1>Créer une skill from scratch</h1>
+      <div class="fiche-hero">
+        <p class="lead">Aide-mémoire actionnable pour passer d'un besoin identifié à une skill packagée et testée. Compte 60-90 minutes pour la première version.</p>
+      </div>
+
+      <h2>Avant de commencer — vérifier que c'est candidat</h2>
+      <ul class="checklist">
+        <li>Tu as fait cette tâche au moins 3 fois récemment</li>
+        <li>Le livrable produit suit toujours plus ou moins la même structure</li>
+        <li>Tu peux décrire l'output attendu en moins de 30 lignes</li>
+        <li>Tu as au moins 2 exemples concrets sous la main</li>
+      </ul>
+      <p>Si tu coches les 4 cases, c'est un candidat solide. Si non, attends d'avoir plus de récurrence ou de clarté sur le format.</p>
+
+      <h2>Les 7 étapes</h2>
+
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <h4>Définir le scope (5 min)</h4>
+          <p>Écris en une phrase ce que la skill produit. Format : <em>« [verbe] [livrable] [contexte] »</em>. Exemple : <em>« create company profiles in IB style »</em>.</p>
+          <p>Si tu hésites entre deux scopes (« profil société » et « profil société + analyse stratégique »), choisis le plus restreint. Tu pourras toujours étendre plus tard.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <h4>Identifier le type de skill (5 min)</h4>
+          <p>Choisis parmi : production atomique, processus, validation, transformation, orchestration. Cette classification guide la suite.</p>
+          <p>Test rapide : si l'output est un livrable formaté — type 1. Si c'est multi-étapes — type 2. Si c'est un audit — type 3. Si c'est une amélioration d'un texte existant — type 4. Si c'est un plan ou un guide — type 5.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <h4>Rédiger la description (20 min)</h4>
+          <p>Brainstorming : liste 20-30 façons dont quelqu'un pourrait demander cette skill. Verbes d'action, synonymes, phrases casual, formulations exactes vues passer.</p>
+          <p>Compression : regroupe en 8-12 formulations distinctes. Conserve la diversité lexicale.</p>
+          <p>Structure finale : phrase d'identification → triggers explicites → contextes implicites → signaux négatifs (« Do NOT use for X, Y »).</p>
+          <p>Cible : 150-300 mots.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <h4>Rédiger le corps (30-45 min)</h4>
+          <p>Spec d'output : sections, ordre, longueurs cibles. Sois précis avec des bornes chiffrées.</p>
+          <p>Conventions : ton, registre, format typographique, do/don't.</p>
+          <p>Inputs requis vs optionnels : que doit-on absolument fournir, qu'est-ce qui est inférable.</p>
+          <p>Process si applicable : étapes numérotées avec critères de réussite.</p>
+          <p>Exemples : 1-2 positifs courts + 1 anti-exemple commenté.</p>
+          <p>Cas limites : 4-6 cas dégénérés et leur traitement.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">5</div>
+        <div class="step-content">
+          <h4>Auto-revue (10 min)</h4>
+          <p>Demande à Claude de critiquer ton SKILL.md sur : (i) qualité de la description pour le matching, (ii) clarté de la spec d'output, (iii) couverture des cas limites, (iv) cohérence interne.</p>
+          <p>Corrige les défauts identifiés. Souvent : pédagogie inutile à couper, exemples non commentés, contradictions à résoudre.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">6</div>
+        <div class="step-content">
+          <h4>Test de matching (10 min)</h4>
+          <p>Génère 10 phrases : 5 qui devraient déclencher la skill, 5 qui ne devraient pas. Lance les conversations dans un chat propre.</p>
+          <p>Si moins de 4 vrais positifs sur 5 : enrichis les triggers.</p>
+          <p>Si plus de 1 faux positif sur 5 : ajoute des signaux négatifs.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">7</div>
+        <div class="step-content">
+          <h4>Test de production (10 min)</h4>
+          <p>Sélectionne 3 cas réels. Lance la skill sur chacun. Compare l'output à ce que tu aurais produit toi-même.</p>
+          <p>Liste les écarts. Pour chaque écart, identifie ce qui manque dans le SKILL.md (règle absente, convention floue, cas limite non couvert) et corrige.</p>
+        </div>
+      </div>
+
+      <h2>Erreurs à éviter sur la première version</h2>
+      <ul>
+        <li><strong>Vouloir trop couvrir</strong> — démarre étroit, étends plus tard</li>
+        <li><strong>Négliger les signaux négatifs</strong> — fais-le dès la V1</li>
+        <li><strong>Mettre des conventions implicites</strong> — explicite tout, même ce qui te paraît évident</li>
+        <li><strong>Sauter les exemples</strong> — un exemple vaut 50 lignes d'instructions</li>
+        <li><strong>Sauter les cas limites</strong> — la skill semble parfaite jusqu'au premier cas dégénéré</li>
+      </ul>
+
+      <h2>Template prêt à copier-coller</h2>
+      <pre><code>---
+name: my-skill-name
+description: [phrase d'identification]. Use this skill whenever the user 
+asks for [trigger 1], [trigger 2], [trigger 3], [trigger 4], [trigger 5]. 
+Triggers also on: "[phrase exacte 1]", "[phrase exacte 2]". Use this 
+skill even if the user just says [casual phrase] or [implicit context]. 
+Do NOT use for [exclusion 1], [exclusion 2] — these are different 
+deliverables.
+---
+
+# [Titre lisible]
+
+[1-2 phrases de rappel]
+
+## Output
+
+[Structure précise du livrable, sections, ordre, longueurs]
+
+## Conventions
+
+**Ton** : [registre, ton]
+**Avoid** : [liste de termes/patterns à éviter]
+**Format** : [conventions typographiques]
+**Langue** : [règles multi-langue si applicable]
+
+## Inputs
+
+**Requis** :
+- [input 1]
+- [input 2]
+
+**Optionnel** :
+- [input 1]
+
+**Si input requis manquant** : [comportement]
+
+## Process [si applicable]
+
+1. [étape 1] — [critère de réussite]
+2. [étape 2] — [critère de réussite]
+[...]
+
+## Exemples
+
+### Exemple positif
+[Exemple court avec annotations]
+
+### Anti-exemple
+[Exemple à ne pas reproduire avec explication]
+
+## Cas limites
+
+**Input partiel** : [comportement]
+**Données indisponibles** : [comportement]
+**Conflit de sources** : [comportement]
+**Demande hors scope** : [comportement]</code></pre>
+
+      <div class="chapter-footer">
+        <button class="complete-btn fiche-btn" data-chapter="f1">Marquer comme terminé</button>
+        <div class="footer-nav">
+          <button class="footer-link" data-goto="m8">
+            <div class="footer-link-label">← Précédent</div>
+            <div class="footer-link-title">Module 8 — Stratégie firme</div>
+          </button>
+          <button class="footer-link next" data-goto="f2">
+            <div class="footer-link-label">Suivant — Fiche pratique</div>
+            <div class="footer-link-title">Fiche 2 — Débugger une skill →</div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FICHE 2 -->
+    <section class="chapter" id="f2" data-title="Fiche 2 — Débugger une skill">
+      <div class="eyebrow fiche-tag">Fiche pratique 2</div>
+      <h1>Débugger et améliorer une skill</h1>
+      <div class="fiche-hero">
+        <p class="lead">Aide-mémoire pour diagnostiquer un problème et le corriger sans dégrader le reste. La règle d'or : identifier la zone du problème avant de toucher quoi que ce soit.</p>
+      </div>
+
+      <h2>Le diagnostic en 4 questions</h2>
+
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <h4>La skill se déclenche-t-elle quand elle devrait ?</h4>
+          <p>Si NON → problème de description (zone : frontmatter)</p>
+          <p>Si OUI → passe à la question suivante</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <h4>La skill se déclenche-t-elle quand elle ne devrait pas ?</h4>
+          <p>Si OUI → problème de description (zone : frontmatter, signaux négatifs)</p>
+          <p>Si NON → passe à la question suivante</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <h4>L'output est-il conforme à la spec ?</h4>
+          <p>Si NON → problème de corps (zone : sections Output, Conventions, Exemples)</p>
+          <p>Si OUI → passe à la question suivante</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <h4>La skill gère-t-elle bien les cas limites ?</h4>
+          <p>Si NON → problème de cas limites + scope (zone : section Cas limites, escape hatches)</p>
+          <p>Si OUI → la skill est saine, monitoring continu</p>
+        </div>
+      </div>
+
+      <h2>Plan d'action par symptôme</h2>
+
+      <h3>Symptôme A — La skill ne se déclenche pas assez</h3>
+      <ul class="checklist">
+        <li>Audit de la description : liste les mots-clés présents</li>
+        <li>Liste 20 phrases utilisateur réalistes</li>
+        <li>Cherche les mots-clés manquants</li>
+        <li>Ajoute des phrases littérales entre guillemets (3-5)</li>
+        <li>Ajoute des contextes implicites (« even if user just says X »)</li>
+        <li>Vérifie la concurrence : quelle autre skill prend le matching</li>
+        <li>Si concurrence : ajoute des signaux négatifs sur l'autre skill</li>
+      </ul>
+
+      <h3>Symptôme B — La skill se déclenche trop</h3>
+      <ul class="checklist">
+        <li>Identifie les triggers trop génériques (« document », « profil » sans contexte)</li>
+        <li>Restreint ou retire ces triggers</li>
+        <li>Ajoute 3-5 signaux négatifs explicites</li>
+        <li>Précise le périmètre (« this skill is specifically for X »)</li>
+        <li>Si trigger contextuel mal calibré : restreins-le</li>
+      </ul>
+
+      <h3>Symptôme C — L'output dévie</h3>
+      <ul class="checklist">
+        <li>Compare l'output produit à ton output idéal</li>
+        <li>Liste les différences précises</li>
+        <li>Pour chaque différence, vérifie la règle dans le SKILL.md</li>
+        <li>Si règle absente : ajoute-la</li>
+        <li>Si règle présente mais non appliquée : reformule plus clairement</li>
+        <li>Renforce la section Output (longueurs, structure exacte)</li>
+        <li>Ajoute un anti-exemple sur le pattern de dérive observé</li>
+        <li>Vérifie les contradictions internes (deux règles incompatibles)</li>
+        <li>Ajoute un checkpoint avant livraison</li>
+      </ul>
+
+      <h3>Symptôme D — Casse en production</h3>
+      <ul class="checklist">
+        <li>Collecte 5-10 cas concrets d'échec</li>
+        <li>Catégorise les patterns d'échec</li>
+        <li>Étends la section Cas limites</li>
+        <li>Ajoute des escape hatches (« if X, do not produce, ask »)</li>
+        <li>Si la skill essaie d'en faire trop : restreins le scope</li>
+      </ul>
+
+      <h2>Le journal de skill — template</h2>
+      <pre><code># Journal — [skill-name]
+
+## YYYY-MM-DD — vX.Y
+**Observation** : [ce que tu as remarqué]
+**Diagnostic** : [zone du problème, cause identifiée]
+**Action** : [modification effectuée]
+**Résultat attendu** : [ce qui devrait s'améliorer]
+
+## YYYY-MM-DD — vX.Y
+[...]</code></pre>
+      <p>Maintiens ce journal avec discipline. C'est ce qui te permet de savoir si une modification a vraiment amélioré quelque chose, ou si tu as cassé autre chose en route.</p>
+
+      <h2>L'erreur à ne JAMAIS faire</h2>
+      <div class="callout warn">
+        <div class="callout-title">Toucher la mauvaise zone</div>
+        <p>Si la skill ne se déclenche pas, ajouter du contenu dans le corps ne sert à rien. Si la skill se déclenche bien mais produit mal, enrichir la description ne sert à rien. Identifie la zone correspondante au symptôme avant de modifier quoi que ce soit, sinon tu modifies à l'aveugle et tu peux dégrader d'autres dimensions.</p>
+      </div>
+
+      <h2>Test de régression</h2>
+      <p>Quand tu modifies une skill, fais ce test : sur 3-5 cas que tu connais, lance la skill <strong>avant</strong> et <strong>après</strong> modification. Compare les outputs. Les différences sont-elles celles attendues, ou y a-t-il des effets de bord négatifs ?</p>
+
+      <h2>Quand abandonner la skill</h2>
+      <ul>
+        <li>SKILL.md dépasse 500 lignes et cas limites toujours non couverts → découpe en plusieurs skills</li>
+        <li>5+ itérations sur la description et matching toujours erratique → scope mal défini, refais from scratch</li>
+        <li>Moins de 5 utilisations / mois → archive ou simplifie radicalement</li>
+      </ul>
+
+      <h2>Rythme d'optimisation à respecter</h2>
+      <table>
+        <thead>
+          <tr><th>Phase</th><th>Fréquence</th><th>Action</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Sortie production</td><td>Semaines 1-2</td><td>Observation passive, journal</td></tr>
+          <tr><td>Première passe</td><td>Semaine 3</td><td>Optimisation des patterns récurrents</td></tr>
+          <tr><td>Maturation</td><td>Mois 2-3</td><td>Itérations ponctuelles</td></tr>
+          <tr><td>Revue</td><td>Tous les 6 mois</td><td>Trois passes de test complètes</td></tr>
+          <tr><td>Refonte</td><td>Tous les 12 mois</td><td>Si dérive importante du scope initial</td></tr>
+        </tbody>
+      </table>
+
+      <div class="chapter-footer">
+        <button class="complete-btn fiche-btn" data-chapter="f2">Marquer comme terminé</button>
+        <div class="footer-nav">
+          <button class="footer-link" data-goto="f1">
+            <div class="footer-link-label">← Précédent</div>
+            <div class="footer-link-title">Fiche 1 — Créer une skill</div>
+          </button>
+          <button class="footer-link next" data-goto="f3">
+            <div class="footer-link-label">Suivant — Fiche pratique</div>
+            <div class="footer-link-title">Fiche 3 — Skill avec template Office →</div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FICHE 3 -->
+    <section class="chapter" id="f3" data-title="Fiche 3 — Skill avec template Office">
+      <div class="eyebrow fiche-tag">Fiche pratique 3</div>
+      <h1>Créer une skill avec template Office (PowerPoint, Excel)</h1>
+      <div class="fiche-hero">
+        <p class="lead">Pour les skills qui doivent produire un livrable Office au format imposé : slides aux couleurs et polices firme, fichiers Excel avec structure et formules figées, documents Word avec charte graphique. Approche pas-à-pas.</p>
+      </div>
+
+      <h2>Pourquoi une skill avec template plutôt qu'une skill classique</h2>
+      <p>Une skill classique te donne du markdown ou un fichier dont la mise en forme est approximative. Une skill avec template te donne un fichier <strong>natif Office</strong> avec :</p>
+      <ul>
+        <li>Polices firme exactes (Skeena, Bierstadt, etc.)</li>
+        <li>Couleurs charte respectées</li>
+        <li>Layouts verrouillés</li>
+        <li>Graphiques et tableaux pré-formatés</li>
+        <li>Macros Excel ou animations PowerPoint conservées</li>
+      </ul>
+      <p>C'est ce qui sépare une skill « démo » d'une skill « production firme ».</p>
+
+      <h2>Architecture-type</h2>
+      <pre><code>my-office-skill/
+├── SKILL.md                         # le brief principal
+├── templates/
+│   ├── master_template.pptx         # le template vierge avec layouts
+│   └── alternate_layouts.pptx       # variantes selon le cas
+├── references/
+│   ├── style_guide.md               # conventions textuelles
+│   └── color_palette.md             # codes hex de la charte
+└── scripts/
+    ├── generate_output.py           # script python-pptx ou openpyxl
+    └── validate_output.py           # vérification du livrable produit</code></pre>
+
+      <h2>Les 8 étapes de construction</h2>
+
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <h4>Préparer le template Office (45-90 min)</h4>
+          <p>Avant la skill elle-même, soigne le fichier template.</p>
+          <p><strong>Pour PowerPoint</strong> : crée un .pptx vierge avec tous les masters utilisés (cover, section, content slide, comparison, table-only, chart-only). Place les polices firme dans chaque master. Définis les couleurs de thème. Crée des layouts nommés explicitement (« Section divider », « Two-column content »). Sauvegarde sous <code>templates/master_template.pptx</code>.</p>
+          <p><strong>Pour Excel</strong> : crée un .xlsx vierge avec onglets nommés, largeurs de colonnes définies, formules de référence, formats conditionnels, plages nommées. Sauvegarde sous <code>templates/master_template.xlsx</code>.</p>
+          <p><strong>Test de validité</strong> : ouvre le template, ajoute manuellement une slide / une ligne avec contenu, vérifie que le format suit. Si non, le template a un défaut à corriger avant d'aller plus loin.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <h4>Documenter la structure du template (15 min)</h4>
+          <p>Crée un fichier <code>references/template_structure.md</code> qui décrit :</p>
+          <ul>
+            <li>Chaque master / chaque onglet par nom</li>
+            <li>Les zones modifiables vs verrouillées</li>
+            <li>Les placeholders à remplir</li>
+            <li>Les types de contenu acceptés (texte court, texte long, image, chart, table)</li>
+            <li>Les contraintes (longueur de titre, nombre de bullets, taille d'image)</li>
+          </ul>
+          <p>Ce fichier sert de spec de l'API du template. Sans lui, la skill remplit au hasard.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <h4>Écrire le script de génération (60-120 min)</h4>
+          <p><strong>Pour PowerPoint</strong> : script Python avec la lib <code>python-pptx</code> qui charge le template, duplique les layouts nécessaires, remplit les placeholders, sauvegarde le fichier généré.</p>
+          <p><strong>Pour Excel</strong> : script Python avec <code>openpyxl</code> qui charge le template, écrit les valeurs dans les bonnes cellules, ajuste les formules dynamiques, sauvegarde.</p>
+          <p>Le script doit prendre en input un dictionnaire de paramètres bien défini (un schéma JSON par exemple). C'est l'interface entre la skill et le code.</p>
+          <p><strong>Bonne pratique</strong> : un docstring complet en tête du script qui liste tous les paramètres attendus, leurs types, et un exemple. Claude lira ce docstring pour formater correctement les inputs.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <h4>Tester le script en isolé (15 min)</h4>
+          <p>Avant d'écrire le SKILL.md, valide que le script fonctionne seul. Lance-le avec un dict de paramètres test, ouvre le .pptx ou .xlsx généré, vérifie le résultat.</p>
+          <p>Si le script a des bugs, corrige avant d'aller plus loin. Une skill qui appelle un script bancal ne se débogue pas — elle se reconstruit.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">5</div>
+        <div class="step-content">
+          <h4>Rédiger le SKILL.md — description (15 min)</h4>
+          <p>Comme pour toute skill, applique la méthode du module 3 : phrase d'identification, triggers explicites, contextes implicites, signaux négatifs.</p>
+          <p>Spécificité Office : ajoute dans la description que la skill produit un fichier Office natif, pas du markdown.</p>
+          <p>Exemple de phrase à inclure : <em>« Produces a native [PowerPoint / Excel] file ready for presentation, not markdown or text output. »</em></p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">6</div>
+        <div class="step-content">
+          <h4>Rédiger le SKILL.md — process (30 min)</h4>
+          <p>Pour une skill avec template, le process est central. Structure type :</p>
+          <pre><code>## Process
+
+1. **Comprendre la demande** — identifier le contenu à mettre dans 
+   chaque section / slide / onglet.
+
+2. **Charger la spec du template** — lire 
+   `references/template_structure.md` pour connaître les placeholders 
+   disponibles et leurs contraintes.
+
+3. **Préparer le dict de paramètres** — construire un dict Python 
+   qui suit le schéma attendu par le script (voir docstring de 
+   `scripts/generate_output.py`).
+
+4. **Vérifier les contraintes** — avant exécution, valider que :
+   - Tous les placeholders requis sont remplis
+   - Les longueurs de texte respectent les limites
+   - Les types de données sont conformes
+   Si une contrainte est violée, ajuster avant exécution.
+
+5. **Exécuter le script** — lancer 
+   `python scripts/generate_output.py` avec les paramètres préparés.
+
+6. **Vérifier le fichier généré** — confirmer que le fichier existe 
+   et a une taille non-nulle. Si erreur, lire les logs et corriger.
+
+7. **Validation optionnelle** — exécuter 
+   `scripts/validate_output.py` pour vérifier la conformité au 
+   standard.
+
+8. **Livrer** — présenter le fichier à l'utilisateur via 
+   `present_files`.</code></pre>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">7</div>
+        <div class="step-content">
+          <h4>Rédiger le SKILL.md — exemples et cas limites (20 min)</h4>
+          <p>Exemples : pour une skill avec template, les exemples ne sont pas du texte d'output mais des <strong>exemples de paramètres bien formés</strong>. Montre 1-2 dicts d'input qui produisent un bon livrable.</p>
+          <p>Cas limites typiques pour Office :</p>
+          <ul>
+            <li>Texte trop long pour le placeholder → tronquer ou demander à l'utilisateur</li>
+            <li>Image manquante → utiliser le placeholder par défaut</li>
+            <li>Données numériques pour Excel manquantes → laisser la cellule vide, ne pas inventer</li>
+            <li>Plus de slides nécessaires que de masters disponibles → demander confirmation avant de dupliquer</li>
+            <li>Caractères spéciaux dans les inputs → échapper correctement</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">8</div>
+        <div class="step-content">
+          <h4>Tests de bout en bout (30 min)</h4>
+          <p>Lance la skill complète sur 3 cas réels. Vérifie :</p>
+          <ul>
+            <li>La skill se déclenche sur les phrases attendues</li>
+            <li>Les inputs sont correctement extraits ou demandés</li>
+            <li>Le script s'exécute sans erreur</li>
+            <li>Le fichier produit s'ouvre dans Office</li>
+            <li>La mise en forme est conforme au template</li>
+            <li>Le contenu est bien placé dans les bons placeholders</li>
+            <li>Les conventions de format (longueurs, ton) sont respectées</li>
+          </ul>
+          <p>Si un test échoue, identifie la zone du problème (template, script, SKILL.md) et corrige avant le suivant.</p>
+        </div>
+      </div>
+
+      <h2>Pièges spécifiques aux templates Office</h2>
+
+      <h3>Piège 1 — Le template qui dérive</h3>
+      <p>Quand quelqu'un modifie le template (changement de charte, nouveau master), la skill peut casser silencieusement. Mets en place une <strong>convention de version</strong> : <code>master_template_v3.pptx</code>, et incrémente. Le script ouvre une version spécifique.</p>
+
+      <h3>Piège 2 — Les polices manquantes</h3>
+      <p>Si une police firme n'est pas installée sur l'environnement où le script tourne, le rendu Office se fait avec une police de substitution. Ajoute les polices firme à l'environnement, ou documente la liste de polices requises dans le README de la skill.</p>
+
+      <h3>Piège 3 — Le contenu qui dépasse</h3>
+      <p>PowerPoint et Word laissent du texte déborder en mode silencieux. Excel tronque parfois sans flag. Mets en place <strong>des contraintes de longueur dans le script</strong> qui lèvent une exception si dépassement, plutôt que de laisser passer.</p>
+
+      <h3>Piège 4 — Les chemins relatifs</h3>
+      <p>Le script doit utiliser des chemins relatifs au dossier de la skill, pas des chemins absolus. Sinon il casse à chaque déploiement sur un autre poste.</p>
+
+      <h3>Piège 5 — La compatibilité de versions</h3>
+      <p>Un .pptx créé avec PowerPoint 365 peut avoir des features que python-pptx ne préserve pas. Crée le template avec des features simples et testées.</p>
+
+      <h2>Bonus — Template d'un script python-pptx minimal</h2>
+      <pre><code>"""
+generate_profile.py
+
+Generates a one-page company profile from a parameter dict.
+
+Parameters expected (dict):
+{
+    "company_name": str,
+    "founded": int,
+    "hq": str,
+    "website": str,
+    "snapshot": str (max 280 chars),
+    "key_figures": [
+        {"label": str, "value": str, "source": str},
+        ...
+    ],
+    "ownership": [
+        {"shareholder": str, "stake_pct": float},
+        ...
+    ],
+    "management": [
+        {"name": str, "role": str, "since": int},
+        ...
+    ],
+    "transactions": [
+        {"year": int, "description": str},
+        ...
+    ],
+    "sources": [str, ...]
+}
+
+Output: saves the generated .pptx to the specified output path.
+
+Example:
+    python generate_profile.py --params params.json --output profile.pptx
+"""
+
+import json
+import argparse
+from pathlib import Path
+from pptx import Presentation
+from pptx.util import Pt
+
+TEMPLATE_PATH = Path(__file__).parent.parent / "templates" / "master_template.pptx"
+
+def generate(params: dict, output_path: Path) -> None:
+    prs = Presentation(TEMPLATE_PATH)
+    slide_layout = prs.slide_layouts[1]  # adapt to your master
+    slide = prs.slides.add_slide(slide_layout)
+    
+    # Fill placeholders
+    for shape in slide.placeholders:
+        if shape.placeholder_format.idx == 0:
+            shape.text = params["company_name"]
+        elif shape.placeholder_format.idx == 1:
+            shape.text = params["snapshot"]
+        # ... etc for each placeholder
+    
+    prs.save(output_path)
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--params", required=True)
+    parser.add_argument("--output", required=True)
+    args = parser.parse_args()
+    
+    with open(args.params) as f:
+        params = json.load(f)
+    
+    generate(params, Path(args.output))
+    print(f"Generated {args.output}")</code></pre>
+
+      <h2>Checklist finale avant production</h2>
+      <ul class="checklist">
+        <li>Template testé manuellement, polices et layouts conformes</li>
+        <li>Spec du template documentée dans references/</li>
+        <li>Script de génération avec docstring complet</li>
+        <li>Script testé en isolé avec inputs variés</li>
+        <li>Gestion des contraintes de longueur dans le script (pas de débordement silencieux)</li>
+        <li>SKILL.md avec description, process, exemples de dicts d'input</li>
+        <li>Cas limites Office documentés</li>
+        <li>3 tests de bout en bout réussis</li>
+        <li>Versionning du template en place</li>
+      </ul>
+
+      <div class="callout fiche-callout">
+        <div class="callout-title">Le ROI de cette approche</div>
+        <p>Une skill Office bien construite produit en 30 secondes ce qu'un analyste mettrait 1-2 heures à faire à la main avec le risque d'incohérences. Sur un mandat avec 30 profils investisseurs au format firme, le gain est considérable — et la qualité ressentie par le partner ou le client est très supérieure parce que la cohérence visuelle est parfaite.</p>
+      </div>
+
+      <div class="chapter-footer">
+        <button class="complete-btn fiche-btn" data-chapter="f3">Marquer comme terminé</button>
+        <div class="footer-nav">
+          <button class="footer-link" data-goto="f2">
+            <div class="footer-link-label">← Précédent</div>
+            <div class="footer-link-title">Fiche 2 — Débugger une skill</div>
+          </button>
+          <button class="footer-link next" data-goto="conclusion">
+            <div class="footer-link-label">Suivant</div>
+            <div class="footer-link-title">Conclusion →</div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONCLUSION -->
+    <section class="chapter" id="conclusion" data-title="Conclusion">
+      <div class="eyebrow">Conclusion</div>
+      <h1>Et maintenant ?</h1>
+      <p class="lead">Tu as maintenant la cartographie complète des Skills Claude — du fondamental au stratégique. Le travail qui reste, c'est l'application sur tes routines réelles.</p>
+
+      <h2>Ce que tu sais faire à la sortie</h2>
+      <ul>
+        <li>Comprendre la mécanique matching / exécution et écrire en conséquence</li>
+        <li>Décortiquer un SKILL.md et identifier ses faiblesses</li>
+        <li>Rédiger une description qui se déclenche au bon moment, ni trop ni pas assez</li>
+        <li>Construire un corps opérationnel structuré autour d'Output, Conventions, Process, Exemples, Cas limites</li>
+        <li>Décider quand ajouter des ressources externes (templates, references, scripts)</li>
+        <li>Identifier le type d'une skill et appliquer le bon design pattern</li>
+        <li>Diagnostiquer un problème et le corriger sans dégrader le reste</li>
+        <li>Concevoir et déployer un portefeuille de skills à l'échelle d'une firme</li>
+      </ul>
+
+      <h2>Les trois étapes après cette formation</h2>
+
+      <h3>Étape 1 — Audit (cette semaine)</h3>
+      <p>Reprends tes skills existantes une par une. Pour chacune, applique le diagnostic en 4 questions de la fiche 2. Identifie les 2-3 skills qui ont le plus à gagner d'une optimisation. Mets-les dans une liste « à traiter ».</p>
+
+      <h3>Étape 2 — Optimisation (les 2-3 semaines suivantes)</h3>
+      <p>Traite tes skills prioritaires une à une. Pour chacune : journal, identification du symptôme, action ciblée, test de régression. Ne touche pas les autres tant que tu n'as pas validé.</p>
+
+      <h3>Étape 3 — Construction (mois suivant)</h3>
+      <p>Identifie les 2-3 routines que tu refais le plus à l'identique sans skill. Construis-les avec la fiche 1. Si l'une d'elles produit un livrable Office au format firme, applique la fiche 3.</p>
+
+      <h2>Au-delà — déploiement firme</h2>
+      <p>Si l'objectif est un déploiement à l'échelle d'une firme, applique la trajectoire du module 8. Démarre avec 5-7 skills firme à très haut ROI partagé. Identifie 2-3 ambassadeurs. Pose la gouvernance après 3 mois d'observation, pas avant.</p>
+
+      <h2>Le mot final</h2>
+      <p>Les Skills sont la couche qui transforme Claude d'outil ponctuel en infrastructure de production. Maîtrisées, elles capturent des routines de niveau VP en livrables exécutables par n'importe qui en quelques secondes. Ce n'est pas une question de talent technique — c'est une question de discipline méthodologique.</p>
+      <p>L'équipe qui maîtrisera ces patterns avant les autres aura un avantage durable. Cette formation t'a donné la méthode complète. À toi de la mettre en pratique.</p>
+
+      <div class="chapter-footer">
+        <button class="complete-btn" data-chapter="conclusion">Marquer comme terminé</button>
+        <div class="footer-nav">
+          <button class="footer-link" data-goto="f3">
+            <div class="footer-link-label">← Précédent</div>
+            <div class="footer-link-title">Fiche 3 — Skill avec template Office</div>
+          </button>
+          <button class="footer-link" disabled style="visibility:hidden"></button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+  const MODULES = [
+    { id: 'intro', label: 'Introduction', num: '' },
+    { id: 'm1', label: 'Fondamentaux', num: '1' },
+    { id: 'm2', label: 'Anatomie du SKILL.md', num: '2' },
+    { id: 'm3', label: 'L\'art du trigger', num: '3' },
+    { id: 'm4', label: 'Le corps opérationnel', num: '4' },
+    { id: 'm5', label: 'Skills avec ressources', num: '5' },
+    { id: 'm6', label: 'Typologie des Skills', num: '6' },
+    { id: 'm7', label: 'Optimisation et debugging', num: '7' },
+    { id: 'm8', label: 'Stratégie firme', num: '8' },
+    { id: 'conclusion', label: 'Conclusion', num: '' }
+  ];
+  const FICHES = [
+    { id: 'f1', label: 'Créer une skill', num: 'Fiche 1' },
+    { id: 'f2', label: 'Débugger une skill', num: 'Fiche 2' },
+    { id: 'f3', label: 'Skill avec template Office', num: 'Fiche 3' }
+  ];
+  const ALL_CHAPTERS = [...MODULES, ...FICHES];
+  const STORAGE_KEY = 'claude-skills-training-progress-v1';
+
+  function getProgress() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; }
+    catch (e) { return {}; }
+  }
+  function setProgress(p) {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(p)); } catch (e) {}
+  }
+
+  function buildNav() {
+    const modulesList = document.getElementById('nav-list-modules');
+    modulesList.innerHTML = '';
+    MODULES.forEach(c => {
+      const btn = document.createElement('button');
+      btn.className = 'nav-item';
+      btn.dataset.chapter = c.id;
+      btn.innerHTML = `
+        <span class="nav-check"></span>
+        <span class="nav-num">${c.num}</span>
+        <span class="nav-label">${c.label}</span>
+      `;
+      btn.addEventListener('click', () => navigate(c.id));
+      modulesList.appendChild(btn);
+    });
+
+    const fichesList = document.getElementById('nav-list-fiches');
+    fichesList.innerHTML = '';
+    FICHES.forEach(c => {
+      const btn = document.createElement('button');
+      btn.className = 'nav-item fiche';
+      btn.dataset.chapter = c.id;
+      btn.innerHTML = `
+        <span class="nav-check"></span>
+        <span class="nav-num">${c.num.replace('Fiche ', 'F')}</span>
+        <span class="nav-label">${c.label}</span>
+      `;
+      btn.addEventListener('click', () => navigate(c.id));
+      fichesList.appendChild(btn);
+    });
+  }
+
+  function navigate(id) {
+    if (!ALL_CHAPTERS.find(c => c.id === id)) id = 'intro';
+    document.querySelectorAll('.chapter').forEach(s => s.classList.remove('active'));
+    const target = document.getElementById(id);
+    if (target) target.classList.add('active');
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('current'));
+    const navEl = document.querySelector(`.nav-item[data-chapter="${id}"]`);
+    if (navEl) navEl.classList.add('current');
+    try {
+      if (window.location.hash !== '#' + id) {
+        history.replaceState(null, '', '#' + id);
+      }
+    } catch (e) {}
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  function updateUI() {
+    const p = getProgress();
+    ALL_CHAPTERS.forEach(c => {
+      const checkEl = document.querySelector(`.nav-item[data-chapter="${c.id}"] .nav-check`);
+      if (checkEl) checkEl.classList.toggle('done', !!p[c.id]);
+      const btnEl = document.querySelector(`.complete-btn[data-chapter="${c.id}"]`);
+      if (btnEl) {
+        btnEl.classList.toggle('done', !!p[c.id]);
+        btnEl.textContent = p[c.id] ? 'Terminé' : 'Marquer comme terminé';
+      }
+    });
+    const completed = ALL_CHAPTERS.filter(c => p[c.id]).length;
+    const pct = Math.round(completed / ALL_CHAPTERS.length * 100);
+    document.getElementById('progress-fill').style.width = pct + '%';
+    document.getElementById('progress-text').textContent = `${completed} / ${ALL_CHAPTERS.length}`;
+  }
+
+  document.addEventListener('click', (e) => {
+    const compBtn = e.target.closest('.complete-btn');
+    if (compBtn) {
+      const id = compBtn.dataset.chapter;
+      const p = getProgress();
+      p[id] = !p[id];
+      setProgress(p);
+      updateUI();
+      return;
+    }
+    const goto = e.target.closest('[data-goto]');
+    if (goto) {
+      navigate(goto.dataset.goto);
+    }
+  });
+
+  window.addEventListener('hashchange', () => {
+    try {
+      const id = window.location.hash.slice(1) || 'intro';
+      navigate(id);
+    } catch (e) {}
+  });
+
+  buildNav();
+  const initial = window.location.hash.slice(1) || 'intro';
+  navigate(initial);
+  updateUI();
+</script>
+</body>
+</html>
