@@ -22,8 +22,9 @@
     --accent-soft: #e8eef5;
     --success: #2d5d3a;
     --success-soft: #e0eee4;
-    --fiche: #6b3410;
-    --fiche-soft: #f4e6d4;
+    --fiche: #8b1a1a;
+    --fiche-soft: #f5e0e0;
+    --fiche-strong: #6b0f0f;
   }
   html { scroll-behavior: smooth; }
   body {
@@ -138,6 +139,22 @@
     margin-right: 6px;
   }
   .nav-item.fiche.current::before { background: var(--fiche); }
+  .nav-item.fiche {
+    background: rgba(139, 26, 26, 0.04);
+    border: 1px solid rgba(139, 26, 26, 0.12);
+    margin-bottom: 4px;
+  }
+  .nav-item.fiche:hover {
+    background: rgba(139, 26, 26, 0.08);
+  }
+  .nav-item.fiche.current {
+    background: var(--surface);
+    border-color: var(--fiche);
+  }
+  .nav-item.fiche .nav-label {
+    font-weight: 500;
+    color: var(--fiche-strong);
+  }
   .nav-num {
     font-family: 'Fraunces', serif;
     color: var(--text-subtle);
@@ -148,12 +165,13 @@
   .nav-item.fiche.current .nav-num { color: var(--fiche); }
   .nav-item.fiche .nav-num {
     font-family: 'Inter', sans-serif;
-    font-weight: 500;
-    font-size: 11px;
+    font-weight: 600;
+    font-size: 10px;
     text-transform: uppercase;
-    color: var(--fiche);
-    background: var(--fiche-soft);
-    padding: 2px 6px;
+    letter-spacing: 0.05em;
+    color: white;
+    background: var(--fiche);
+    padding: 3px 7px;
     border-radius: 3px;
     min-width: auto;
   }
@@ -328,7 +346,7 @@
 
   /* Fiche-specific styling */
   .fiche-hero {
-    background: linear-gradient(135deg, var(--fiche-soft) 0%, #f9efde 100%);
+    background: linear-gradient(135deg, var(--fiche-soft) 0%, #fae8e8 100%);
     border-left: 4px solid var(--fiche);
     padding: 24px 28px;
     border-radius: 0 6px 6px 0;
@@ -461,7 +479,7 @@
 <div class="layout">
   <aside class="sidebar">
     <div class="brand">Formation Skills Claude</div>
-    <div class="brand-sub">De zéro à expert — 8 modules + 3 fiches pratiques</div>
+    <div class="brand-sub">3 fiches pratiques + 8 modules de fond</div>
 
     <div class="progress-block">
       <div class="progress-label">
@@ -471,11 +489,11 @@
       <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
     </div>
 
-    <div class="nav-section">Modules</div>
-    <div class="nav-list" id="nav-list-modules"></div>
-
-    <div class="nav-section">Fiches pratiques</div>
+    <div class="nav-section">Pour démarrer</div>
     <div class="nav-list" id="nav-list-fiches"></div>
+
+    <div class="nav-section">Approfondissement</div>
+    <div class="nav-list" id="nav-list-modules"></div>
   </aside>
 
   <main class="main" id="main">
@@ -495,8 +513,10 @@
       <p>Cette formation couvre l'intégralité du sujet : mécanique fondamentale, conception, optimisation, gouvernance d'un portefeuille à l'échelle d'une firme.</p>
 
       <h2>Structure de la formation</h2>
-      <p>Huit modules progressifs, du fondamental au stratégique. Chaque module est autonome mais l'ordre est conçu pour une montée en compétences cohérente.</p>
-      <p>En complément, trois <strong>fiches pratiques</strong> — des aide-mémoires actionnables que tu peux consulter à la demande sans rerelire les modules : créer une skill from scratch, débugger et améliorer une skill existante, créer une skill avec template Office (PowerPoint ou Excel).</p>
+      <p>Le contenu est organisé en deux blocs.</p>
+      <p><strong>Trois fiches pratiques pour démarrer immédiatement</strong> — des aide-mémoires actionnables que tu peux consulter directement sans relire la théorie : créer une skill en dialoguant avec Claude, débugger et améliorer une skill existante, créer une skill avec template Office (PowerPoint ou Excel). Si tu veux te lancer tout de suite, commence par là.</p>
+      <p><strong>Huit modules d'approfondissement</strong> — pour comprendre la mécanique sous-jacente, du fondamental au stratégique. Chaque module est autonome mais l'ordre est conçu pour une montée en compétences cohérente. À lire quand tu veux comprendre <em>pourquoi</em> les fiches recommandent ce qu'elles recommandent.</p>
+      <p>L'idée : tu peux être productif après les fiches seules. Les modules viennent renforcer ta maîtrise quand tu en sens le besoin.</p>
 
       <div class="callout">
         <div class="callout-title">Avant de commencer</div>
@@ -507,9 +527,9 @@
         <button class="complete-btn" data-chapter="intro">Marquer comme terminé</button>
         <div class="footer-nav">
           <button class="footer-link" disabled style="visibility:hidden"></button>
-          <button class="footer-link next" data-goto="m1">
-            <div class="footer-link-label">Suivant</div>
-            <div class="footer-link-title">Module 1 — Fondamentaux →</div>
+          <button class="footer-link next" data-goto="f1">
+            <div class="footer-link-label">Suivant — Fiche pratique</div>
+            <div class="footer-link-title">Fiche 1 — Créer une skill →</div>
           </button>
         </div>
       </div>
@@ -577,9 +597,9 @@
       <div class="chapter-footer">
         <button class="complete-btn" data-chapter="m1">Marquer comme terminé</button>
         <div class="footer-nav">
-          <button class="footer-link" data-goto="intro">
-            <div class="footer-link-label">← Précédent</div>
-            <div class="footer-link-title">Introduction</div>
+          <button class="footer-link" data-goto="f3">
+            <div class="footer-link-label">← Précédent — Fiche</div>
+            <div class="footer-link-title">Fiche 3 — Skill avec template Office</div>
           </button>
           <button class="footer-link next" data-goto="m2">
             <div class="footer-link-label">Suivant</div>
@@ -1361,9 +1381,9 @@ trigger contextuel sur la géographie.</code></pre>
             <div class="footer-link-label">← Précédent</div>
             <div class="footer-link-title">Module 7 — Optimisation et debugging</div>
           </button>
-          <button class="footer-link next" data-goto="f1">
-            <div class="footer-link-label">Suivant — Fiche pratique</div>
-            <div class="footer-link-title">Fiche 1 — Créer une skill →</div>
+          <button class="footer-link next" data-goto="conclusion">
+            <div class="footer-link-label">Suivant</div>
+            <div class="footer-link-title">Conclusion →</div>
           </button>
         </div>
       </div>
@@ -1372,165 +1392,265 @@ trigger contextuel sur la géographie.</code></pre>
     <!-- FICHE 1 -->
     <section class="chapter" id="f1" data-title="Fiche 1 — Créer une skill">
       <div class="eyebrow fiche-tag">Fiche pratique 1</div>
-      <h1>Créer une skill from scratch</h1>
+      <h1>Créer une skill en dialoguant avec Claude</h1>
       <div class="fiche-hero">
-        <p class="lead">Aide-mémoire actionnable pour passer d'un besoin identifié à une skill packagée et testée. Compte 60-90 minutes pour la première version.</p>
+        <p class="lead">Personne n'écrit un SKILL.md à la main. La bonne méthode, c'est de faire construire la skill par Claude lui-même via un dialogue structuré. Cette fiche te donne les prompts exacts à utiliser et la séquence à suivre pour aboutir à une skill solide en 30-45 minutes.</p>
       </div>
 
-      <h2>Avant de commencer — vérifier que c'est candidat</h2>
-      <ul class="checklist">
-        <li>Tu as fait cette tâche au moins 3 fois récemment</li>
-        <li>Le livrable produit suit toujours plus ou moins la même structure</li>
-        <li>Tu peux décrire l'output attendu en moins de 30 lignes</li>
-        <li>Tu as au moins 2 exemples concrets sous la main</li>
+      <h2>Le principe</h2>
+      <p>Claude connaît parfaitement la mécanique des Skills (puisqu'il les exécute). Il sait quels champs sont critiques, quels pièges éviter, comment structurer la description pour le matching. Plutôt que de te débattre avec un fichier vierge, tu utilises Claude comme <strong>partenaire de conception</strong> : il pose les bonnes questions, tu réponds, il produit le SKILL.md, vous itérez ensemble.</p>
+      <p>Les conditions de réussite tiennent en trois points :</p>
+      <ul>
+        <li><strong>Brief de cadrage clair en début de session</strong> — sinon Claude part dans toutes les directions</li>
+        <li><strong>Tu réponds aux questions, tu ne pré-rédiges pas</strong> — sinon tu retombes dans le piège du SKILL.md à la main</li>
+        <li><strong>Tu testes en conditions réelles avant de valider</strong> — la session s'arrête sur un SKILL.md fonctionnel, pas sur un draft théorique</li>
       </ul>
-      <p>Si tu coches les 4 cases, c'est un candidat solide. Si non, attends d'avoir plus de récurrence ou de clarté sur le format.</p>
 
-      <h2>Les 7 étapes</h2>
+      <h2>La séquence en 5 étapes</h2>
 
       <div class="step">
         <div class="step-num">1</div>
         <div class="step-content">
-          <h4>Définir le scope (5 min)</h4>
-          <p>Écris en une phrase ce que la skill produit. Format : <em>« [verbe] [livrable] [contexte] »</em>. Exemple : <em>« create company profiles in IB style »</em>.</p>
-          <p>Si tu hésites entre deux scopes (« profil société » et « profil société + analyse stratégique »), choisis le plus restreint. Tu pourras toujours étendre plus tard.</p>
+          <h4>Cadrer la session avec un prompt initial structuré</h4>
+          <p>Ouvre un nouveau chat (idéalement dans un Project « Outils Claude » dédié, sinon hors Project). Démarre avec ce prompt :</p>
+          <pre><code>Je veux qu'on construise ensemble une skill Claude.
+
+Avant de produire quoi que ce soit, j'ai besoin que tu joues le rôle 
+d'un expert en design de skills et que tu me poses toutes les 
+questions nécessaires pour bien la cadrer.
+
+Voici ce que je sais à ce stade :
+- Le besoin : [décris en 2-3 phrases la routine que tu veux capturer]
+- La fréquence à laquelle je fais cette tâche : [X par semaine/mois]
+- Le livrable type produit : [décris ce qui sort de cette routine]
+
+Pose-moi toutes les questions dont tu as besoin avant de proposer 
+quoi que ce soit. Pose-les par lot de 3-4 questions à la fois pour 
+qu'on puisse avancer par paliers. Ne propose ni de description, ni 
+de structure de SKILL.md tant que tu n'as pas assez d'informations.</code></pre>
+          <p>Ce prompt fait trois choses : (i) il donne le contexte minimal, (ii) il oblige Claude à interroger plutôt que présumer, (iii) il évite la dérive vers une production prématurée.</p>
         </div>
       </div>
 
       <div class="step">
         <div class="step-num">2</div>
         <div class="step-content">
-          <h4>Identifier le type de skill (5 min)</h4>
-          <p>Choisis parmi : production atomique, processus, validation, transformation, orchestration. Cette classification guide la suite.</p>
-          <p>Test rapide : si l'output est un livrable formaté — type 1. Si c'est multi-étapes — type 2. Si c'est un audit — type 3. Si c'est une amélioration d'un texte existant — type 4. Si c'est un plan ou un guide — type 5.</p>
+          <h4>Répondre aux questions de cadrage</h4>
+          <p>Claude va te poser des questions sur le scope, le format de l'output, le ton, les inputs disponibles, les cas limites typiques. Réponds <strong>franchement et brièvement</strong>. Si tu ne sais pas, dis-le — c'est un signal qu'il faut creuser.</p>
+          <p>Exemples de questions auxquelles tu dois être prêt à répondre :</p>
+          <ul>
+            <li>Quel est le scope exact (ce que la skill fait vs ce qu'elle ne fait pas) ?</li>
+            <li>Quelle est la structure type du livrable produit ?</li>
+            <li>Quel ton, quel registre, quelle longueur ?</li>
+            <li>Quels inputs sont obligatoires, quels inputs sont optionnels ?</li>
+            <li>Quelles formulations utilises-tu typiquement pour demander cette tâche ?</li>
+            <li>Quelles sont les autres skills similaires dans ton portefeuille (pour gérer les conflits de matching) ?</li>
+            <li>Quels cas limites as-tu rencontrés sur cette routine ?</li>
+          </ul>
+          <p><strong>Astuce</strong> : si Claude pose des questions trop abstraites, demande-lui des exemples concrets pour t'aider à répondre. <em>« Donne-moi 3 exemples de réponses possibles à cette question pour que je puisse choisir la plus proche. »</em></p>
         </div>
       </div>
 
       <div class="step">
         <div class="step-num">3</div>
         <div class="step-content">
-          <h4>Rédiger la description (20 min)</h4>
-          <p>Brainstorming : liste 20-30 façons dont quelqu'un pourrait demander cette skill. Verbes d'action, synonymes, phrases casual, formulations exactes vues passer.</p>
-          <p>Compression : regroupe en 8-12 formulations distinctes. Conserve la diversité lexicale.</p>
-          <p>Structure finale : phrase d'identification → triggers explicites → contextes implicites → signaux négatifs (« Do NOT use for X, Y »).</p>
-          <p>Cible : 150-300 mots.</p>
+          <h4>Demander la production du SKILL.md complet</h4>
+          <p>Quand Claude te dit qu'il a assez d'informations (typiquement après 2-3 lots de questions), demande la production :</p>
+          <pre><code>Tu as assez d'éléments. Produis-moi maintenant le SKILL.md complet.
+
+Contraintes :
+- Frontmatter YAML correct avec name (kebab-case) et description
+- Description en 200-300 mots avec : phrase d'identification, triggers 
+  explicites (5-10), contextes implicites, signaux négatifs explicites
+- Corps structuré : Output → Conventions → Inputs → Process si 
+  applicable → Exemples → Cas limites
+- Au moins 1 exemple positif et 1 anti-exemple
+- 4-6 cas limites couverts
+- Total 150-300 lignes maximum
+
+Produis le tout dans un Artifact markdown que je puisse copier 
+directement.</code></pre>
+          <p>Claude produit alors le SKILL.md complet en Artifact. Lis-le entièrement. Il est rare qu'il soit parfait du premier coup, mais il sera structurellement solide.</p>
         </div>
       </div>
 
       <div class="step">
         <div class="step-num">4</div>
         <div class="step-content">
-          <h4>Rédiger le corps (30-45 min)</h4>
-          <p>Spec d'output : sections, ordre, longueurs cibles. Sois précis avec des bornes chiffrées.</p>
-          <p>Conventions : ton, registre, format typographique, do/don't.</p>
-          <p>Inputs requis vs optionnels : que doit-on absolument fournir, qu'est-ce qui est inférable.</p>
-          <p>Process si applicable : étapes numérotées avec critères de réussite.</p>
-          <p>Exemples : 1-2 positifs courts + 1 anti-exemple commenté.</p>
-          <p>Cas limites : 4-6 cas dégénérés et leur traitement.</p>
+          <h4>Itérer par diff ciblé</h4>
+          <p>Au lieu de demander une réécriture complète quand tu vois un défaut, fais des corrections ciblées :</p>
+          <pre><code>Dans le SKILL.md, j'ai 3 corrections :
+
+1. Dans la description, ajoute la phrase littérale "fais-moi un X 
+   sur Y" entre guillemets — c'est la formulation que j'utilise 
+   le plus souvent.
+
+2. Dans Conventions, la règle sur les chiffres est trop vague. 
+   Remplace-la par : "toujours formater les montants en €Xm avec 
+   minuscule, jamais 'M€' ni 'million d'euros'".
+
+3. Dans Cas limites, ajoute le cas "input en anglais sur une 
+   société française" — le comportement attendu est de produire 
+   l'output en français par défaut.
+
+Mets à jour l'Artifact avec ces corrections, sans toucher au reste.</code></pre>
+          <p>L'instruction <em>« sans toucher au reste »</em> est importante. Sinon Claude est tenté de retoucher des sections qui marchaient déjà.</p>
         </div>
       </div>
 
       <div class="step">
         <div class="step-num">5</div>
         <div class="step-content">
-          <h4>Auto-revue (10 min)</h4>
-          <p>Demande à Claude de critiquer ton SKILL.md sur : (i) qualité de la description pour le matching, (ii) clarté de la spec d'output, (iii) couverture des cas limites, (iv) cohérence interne.</p>
-          <p>Corrige les défauts identifiés. Souvent : pédagogie inutile à couper, exemples non commentés, contradictions à résoudre.</p>
+          <h4>Tester avant de valider</h4>
+          <p>Avant de publier la skill, fais deux tests dans le même chat :</p>
+          <pre><code>On va tester la skill avant que je la publie.
+
+Test 1 — Matching : 
+Je vais te donner 6 phrases. Pour chacune, dis-moi si la skill 
+qu'on vient de construire devrait se déclencher (et pourquoi), en 
+te basant uniquement sur la description du frontmatter. Ne triche 
+pas en lisant le corps.
+
+Voici les phrases :
+- [phrase qui devrait déclencher 1]
+- [phrase qui devrait déclencher 2]  
+- [phrase qui devrait déclencher 3]
+- [phrase qui ne devrait PAS déclencher 1]
+- [phrase qui ne devrait PAS déclencher 2]
+- [phrase ambiguë 1]</code></pre>
+          <p>Si le matching dérive sur certaines phrases, demande à Claude de proposer un ajustement de la description.</p>
+          <p>Puis test de production :</p>
+          <pre><code>Test 2 — Production : 
+Voici un cas réel : [colle un input typique]
+
+Applique la skill telle qu'on vient de la définir et produis 
+l'output attendu. Je vais comparer avec ce que j'aurais fait 
+moi-même.</code></pre>
+          <p>Compare l'output produit à ton standard. Liste les écarts. Pour chaque écart, demande à Claude d'identifier ce qui manque dans le SKILL.md et de corriger.</p>
         </div>
       </div>
 
-      <div class="step">
-        <div class="step-num">6</div>
-        <div class="step-content">
-          <h4>Test de matching (10 min)</h4>
-          <p>Génère 10 phrases : 5 qui devraient déclencher la skill, 5 qui ne devraient pas. Lance les conversations dans un chat propre.</p>
-          <p>Si moins de 4 vrais positifs sur 5 : enrichis les triggers.</p>
-          <p>Si plus de 1 faux positif sur 5 : ajoute des signaux négatifs.</p>
-        </div>
-      </div>
+      <h2>Les 5 prompts de cadrage à connaître par cœur</h2>
 
-      <div class="step">
-        <div class="step-num">7</div>
-        <div class="step-content">
-          <h4>Test de production (10 min)</h4>
-          <p>Sélectionne 3 cas réels. Lance la skill sur chacun. Compare l'output à ce que tu aurais produit toi-même.</p>
-          <p>Liste les écarts. Pour chaque écart, identifie ce qui manque dans le SKILL.md (règle absente, convention floue, cas limite non couvert) et corrige.</p>
-        </div>
-      </div>
+      <p>Voici les formulations exactes que tu peux réutiliser à chaque création de skill. Garde-les sous la main.</p>
 
-      <h2>Erreurs à éviter sur la première version</h2>
-      <ul>
-        <li><strong>Vouloir trop couvrir</strong> — démarre étroit, étends plus tard</li>
-        <li><strong>Négliger les signaux négatifs</strong> — fais-le dès la V1</li>
-        <li><strong>Mettre des conventions implicites</strong> — explicite tout, même ce qui te paraît évident</li>
-        <li><strong>Sauter les exemples</strong> — un exemple vaut 50 lignes d'instructions</li>
-        <li><strong>Sauter les cas limites</strong> — la skill semble parfaite jusqu'au premier cas dégénéré</li>
+      <h3>Prompt A — Démarrer une session de création</h3>
+      <pre><code>Je veux qu'on construise ensemble une skill Claude pour [besoin]. 
+Joue le rôle d'un expert en design de skills. Pose-moi les questions 
+nécessaires pour cadrer la skill avant de proposer quoi que ce soit. 
+Procède par lots de 3-4 questions.</code></pre>
+
+      <h3>Prompt B — Demander des questions plus précises</h3>
+      <pre><code>Tes questions sont trop génériques. Reprends en me posant des 
+questions précises avec, pour chaque question, 2-3 exemples de 
+réponses possibles que je puisse choisir ou adapter.</code></pre>
+
+      <h3>Prompt C — Demander la production finale</h3>
+      <pre><code>Produis le SKILL.md complet maintenant. Contraintes : frontmatter 
+YAML correct, description 200-300 mots avec triggers + signaux 
+négatifs, corps structuré (Output → Conventions → Inputs → 
+[Process] → Exemples → Cas limites), 150-300 lignes max. 
+Produis-le dans un Artifact markdown.</code></pre>
+
+      <h3>Prompt D — Itérer ciblé</h3>
+      <pre><code>Dans le SKILL.md, fais ces corrections ciblées : 
+[liste numérotée]
+Mets à jour l'Artifact sans toucher au reste.</code></pre>
+
+      <h3>Prompt E — Auto-revue critique</h3>
+      <pre><code>Avant que je teste, fais une auto-revue critique du SKILL.md que tu 
+viens de produire. Cherche : (i) faiblesses de la description pour 
+le matching, (ii) sections du corps trop vagues ou contradictoires, 
+(iii) cas limites probables non couverts, (iv) longueur excessive. 
+Sois sévère.</code></pre>
+
+      <h2>Erreurs typiques de prompting à éviter</h2>
+
+      <h3>Erreur 1 — Demander la skill complète d'emblée</h3>
+      <p><strong>Mauvais</strong> : <em>« Crée-moi une skill pour faire des profils de société. »</em></p>
+      <p><strong>Conséquence</strong> : Claude produit une skill générique basée sur des hypothèses arbitraires. Tu passes 30 minutes à corriger ce qui aurait été bien cadré dès le départ.</p>
+      <p><strong>Bon</strong> : démarre avec le prompt A et laisse Claude poser ses questions.</p>
+
+      <h3>Erreur 2 — Répondre vaguement aux questions</h3>
+      <p><strong>Mauvais</strong> : <em>Question : « Quel ton attends-tu ? » Réponse : « Professionnel. »</em></p>
+      <p><strong>Conséquence</strong> : la skill produit du texte « professionnel » générique. Le ton banker / IB / institutionnel a des spécificités précises (pas de marketing, factuel, sourcé) qui ne ressortent pas.</p>
+      <p><strong>Bon</strong> : <em>« Ton banker / IB. Pas de marketing language. Tous les chiffres sourcés. Éviter "leading", "innovative", "best-in-class". Privilégier les faits sourcés. »</em></p>
+
+      <h3>Erreur 3 — Pré-rédiger des bouts de SKILL.md</h3>
+      <p><strong>Mauvais</strong> : tu écris toi-même la description et tu demandes à Claude de la « valider ».</p>
+      <p><strong>Conséquence</strong> : Claude valide poliment ce que tu as écrit, même si c'est imparfait. Tu perds le bénéfice de son expertise.</p>
+      <p><strong>Bon</strong> : laisse Claude proposer, critique ce qu'il propose, demande des ajustements ciblés.</p>
+
+      <h3>Erreur 4 — Sauter la phase de test</h3>
+      <p><strong>Mauvais</strong> : tu valides le SKILL.md sans tester, tu le publies, tu découvres les défauts en production.</p>
+      <p><strong>Conséquence</strong> : tu débogues à chaud sur des cas réels, parfois sur des livrables clients.</p>
+      <p><strong>Bon</strong> : applique systématiquement les deux tests de l'étape 5 avant publication.</p>
+
+      <h3>Erreur 5 — Demander une réécriture complète à chaque modification</h3>
+      <p><strong>Mauvais</strong> : <em>« Récris-moi le SKILL.md en améliorant la description. »</em></p>
+      <p><strong>Conséquence</strong> : Claude touche des sections qui n'avaient pas besoin de bouger, introduit des incohérences, casse ce qui marchait.</p>
+      <p><strong>Bon</strong> : demande des corrections ciblées avec « sans toucher au reste ».</p>
+
+      <h2>Quand demander de l'aide supplémentaire à Claude</h2>
+
+      <p>Au-delà de la création initiale, tu peux solliciter Claude à plusieurs étapes. Voici les bons prompts pour chaque cas.</p>
+
+      <h3>Pour brainstormer les triggers</h3>
+      <pre><code>Je vais publier cette skill. Brainstorme 30 phrases différentes que 
+quelqu'un de mon équipe pourrait taper pour la déclencher. Couvre : 
+formulations directes, formulations casual, formulations en français 
+et en anglais, formulations qui partent d'un input partagé sans 
+verbe explicite. À la fin, propose les 5 phrases les plus 
+distinctives à ajouter à la description si elles n'y sont pas déjà.</code></pre>
+
+      <h3>Pour challenger les cas limites</h3>
+      <pre><code>Joue l'utilisateur qui essaie de casser cette skill. Donne-moi 
+8 cas limites tordus que ma skill devrait gérer (input ambigu, 
+input partiel, input contradictoire, demande hors scope formulée 
+de manière à ressembler au scope, etc.). Pour chaque cas, indique 
+ce que la skill devrait idéalement faire. À partir de ça, je verrai 
+quels cas ajouter à la section Cas limites.</code></pre>
+
+      <h3>Pour générer le journal initial</h3>
+      <pre><code>Crée-moi un fichier journal.md pour cette skill, avec une entrée 
+v1.0 datée d'aujourd'hui, qui résume en 5-6 lignes les choix de 
+design qu'on a faits ensemble (scope, ton, cas limites couverts). 
+Ce journal me servira à tracer les évolutions futures.</code></pre>
+
+      <h3>Pour tester la robustesse à 3 mois</h3>
+      <pre><code>Voici 5 cas réels où ma skill a été utilisée ces dernières semaines : 
+[colle les inputs et outputs réels]
+
+Évalue chaque cas : la skill a-t-elle bien fait ? Si non, identifie 
+quelle section du SKILL.md est en cause et propose un ajustement 
+ciblé.</code></pre>
+
+      <h2>Checklist de fin de session</h2>
+
+      <p>Avant de fermer la session de création, vérifie :</p>
+      <ul class="checklist">
+        <li>Le SKILL.md a un frontmatter YAML valide (name + description)</li>
+        <li>La description fait 200-300 mots avec triggers et signaux négatifs</li>
+        <li>Le corps a au minimum les sections Output, Conventions, Inputs, Exemples, Cas limites</li>
+        <li>Au moins 1 exemple positif et 1 anti-exemple sont présents</li>
+        <li>4-6 cas limites sont couverts</li>
+        <li>Le test de matching a été fait sur 6 phrases (vrais positifs ≥ 4/4, faux positifs ≤ 1/2)</li>
+        <li>Le test de production a été fait sur au moins 1 cas réel</li>
+        <li>Tu as un journal initial v1.0 avec les choix de design</li>
+        <li>Tu sais à quel niveau tu vas publier (personnel / équipe / firme)</li>
       </ul>
 
-      <h2>Template prêt à copier-coller</h2>
-      <pre><code>---
-name: my-skill-name
-description: [phrase d'identification]. Use this skill whenever the user 
-asks for [trigger 1], [trigger 2], [trigger 3], [trigger 4], [trigger 5]. 
-Triggers also on: "[phrase exacte 1]", "[phrase exacte 2]". Use this 
-skill even if the user just says [casual phrase] or [implicit context]. 
-Do NOT use for [exclusion 1], [exclusion 2] — these are different 
-deliverables.
----
-
-# [Titre lisible]
-
-[1-2 phrases de rappel]
-
-## Output
-
-[Structure précise du livrable, sections, ordre, longueurs]
-
-## Conventions
-
-**Ton** : [registre, ton]
-**Avoid** : [liste de termes/patterns à éviter]
-**Format** : [conventions typographiques]
-**Langue** : [règles multi-langue si applicable]
-
-## Inputs
-
-**Requis** :
-- [input 1]
-- [input 2]
-
-**Optionnel** :
-- [input 1]
-
-**Si input requis manquant** : [comportement]
-
-## Process [si applicable]
-
-1. [étape 1] — [critère de réussite]
-2. [étape 2] — [critère de réussite]
-[...]
-
-## Exemples
-
-### Exemple positif
-[Exemple court avec annotations]
-
-### Anti-exemple
-[Exemple à ne pas reproduire avec explication]
-
-## Cas limites
-
-**Input partiel** : [comportement]
-**Données indisponibles** : [comportement]
-**Conflit de sources** : [comportement]
-**Demande hors scope** : [comportement]</code></pre>
+      <div class="callout fiche-callout">
+        <div class="callout-title">Le bon réflexe</div>
+        <p>La meilleure façon de créer une skill, c'est de la créer dans Claude lui-même, en faisant de Claude ton partenaire de conception. Le résultat est presque toujours meilleur que ce que tu aurais produit en écrivant à la main, et tu apprends à designer des skills de meilleure qualité au passage. Cette fiche te donne le cadre conversationnel qui rend cette approche fiable.</p>
+      </div>
 
       <div class="chapter-footer">
         <button class="complete-btn fiche-btn" data-chapter="f1">Marquer comme terminé</button>
         <div class="footer-nav">
-          <button class="footer-link" data-goto="m8">
+          <button class="footer-link" data-goto="intro">
             <div class="footer-link-label">← Précédent</div>
-            <div class="footer-link-title">Module 8 — Stratégie firme</div>
+            <div class="footer-link-title">Introduction</div>
           </button>
           <button class="footer-link next" data-goto="f2">
             <div class="footer-link-label">Suivant — Fiche pratique</div>
@@ -1967,9 +2087,9 @@ if __name__ == "__main__":
             <div class="footer-link-label">← Précédent</div>
             <div class="footer-link-title">Fiche 2 — Débugger une skill</div>
           </button>
-          <button class="footer-link next" data-goto="conclusion">
-            <div class="footer-link-label">Suivant</div>
-            <div class="footer-link-title">Conclusion →</div>
+          <button class="footer-link next" data-goto="m1">
+            <div class="footer-link-label">Suivant — Module</div>
+            <div class="footer-link-title">Module 1 — Fondamentaux →</div>
           </button>
         </div>
       </div>
@@ -2014,9 +2134,9 @@ if __name__ == "__main__":
       <div class="chapter-footer">
         <button class="complete-btn" data-chapter="conclusion">Marquer comme terminé</button>
         <div class="footer-nav">
-          <button class="footer-link" data-goto="f3">
+          <button class="footer-link" data-goto="m8">
             <div class="footer-link-label">← Précédent</div>
-            <div class="footer-link-title">Fiche 3 — Skill avec template Office</div>
+            <div class="footer-link-title">Module 8 — Stratégie firme</div>
           </button>
           <button class="footer-link" disabled style="visibility:hidden"></button>
         </div>
@@ -2028,7 +2148,6 @@ if __name__ == "__main__":
 
 <script>
   const MODULES = [
-    { id: 'intro', label: 'Introduction', num: '' },
     { id: 'm1', label: 'Fondamentaux', num: '1' },
     { id: 'm2', label: 'Anatomie du SKILL.md', num: '2' },
     { id: 'm3', label: 'L\'art du trigger', num: '3' },
@@ -2036,15 +2155,23 @@ if __name__ == "__main__":
     { id: 'm5', label: 'Skills avec ressources', num: '5' },
     { id: 'm6', label: 'Typologie des Skills', num: '6' },
     { id: 'm7', label: 'Optimisation et debugging', num: '7' },
-    { id: 'm8', label: 'Stratégie firme', num: '8' },
-    { id: 'conclusion', label: 'Conclusion', num: '' }
+    { id: 'm8', label: 'Stratégie firme', num: '8' }
   ];
   const FICHES = [
-    { id: 'f1', label: 'Créer une skill', num: 'Fiche 1' },
-    { id: 'f2', label: 'Débugger une skill', num: 'Fiche 2' },
-    { id: 'f3', label: 'Skill avec template Office', num: 'Fiche 3' }
+    { id: 'f1', label: 'Créer une skill', num: 'F1' },
+    { id: 'f2', label: 'Débugger une skill', num: 'F2' },
+    { id: 'f3', label: 'Skill avec template Office', num: 'F3' }
   ];
-  const ALL_CHAPTERS = [...MODULES, ...FICHES];
+  const ENDPOINTS = [
+    { id: 'intro', label: 'Introduction', num: '' },
+    { id: 'conclusion', label: 'Conclusion', num: '' }
+  ];
+  const ALL_CHAPTERS = [
+    ENDPOINTS[0],     // intro
+    ...FICHES,        // fiches
+    ...MODULES,       // modules
+    ENDPOINTS[1]      // conclusion
+  ];
   const STORAGE_KEY = 'claude-skills-training-progress-v1';
 
   function getProgress() {
@@ -2056,6 +2183,36 @@ if __name__ == "__main__":
   }
 
   function buildNav() {
+    // Fiches section (with Intro on top as a meta-entry)
+    const fichesList = document.getElementById('nav-list-fiches');
+    fichesList.innerHTML = '';
+    
+    // Intro entry (lives in fiches section visually because it precedes them)
+    const introBtn = document.createElement('button');
+    introBtn.className = 'nav-item';
+    introBtn.dataset.chapter = 'intro';
+    introBtn.innerHTML = `
+      <span class="nav-check"></span>
+      <span class="nav-num"></span>
+      <span class="nav-label">Introduction</span>
+    `;
+    introBtn.addEventListener('click', () => navigate('intro'));
+    fichesList.appendChild(introBtn);
+    
+    FICHES.forEach(c => {
+      const btn = document.createElement('button');
+      btn.className = 'nav-item fiche';
+      btn.dataset.chapter = c.id;
+      btn.innerHTML = `
+        <span class="nav-check"></span>
+        <span class="nav-num">${c.num}</span>
+        <span class="nav-label">${c.label}</span>
+      `;
+      btn.addEventListener('click', () => navigate(c.id));
+      fichesList.appendChild(btn);
+    });
+
+    // Modules section (with Conclusion at bottom)
     const modulesList = document.getElementById('nav-list-modules');
     modulesList.innerHTML = '';
     MODULES.forEach(c => {
@@ -2070,21 +2227,18 @@ if __name__ == "__main__":
       btn.addEventListener('click', () => navigate(c.id));
       modulesList.appendChild(btn);
     });
-
-    const fichesList = document.getElementById('nav-list-fiches');
-    fichesList.innerHTML = '';
-    FICHES.forEach(c => {
-      const btn = document.createElement('button');
-      btn.className = 'nav-item fiche';
-      btn.dataset.chapter = c.id;
-      btn.innerHTML = `
-        <span class="nav-check"></span>
-        <span class="nav-num">${c.num.replace('Fiche ', 'F')}</span>
-        <span class="nav-label">${c.label}</span>
-      `;
-      btn.addEventListener('click', () => navigate(c.id));
-      fichesList.appendChild(btn);
-    });
+    
+    // Conclusion entry at bottom
+    const conclusionBtn = document.createElement('button');
+    conclusionBtn.className = 'nav-item';
+    conclusionBtn.dataset.chapter = 'conclusion';
+    conclusionBtn.innerHTML = `
+      <span class="nav-check"></span>
+      <span class="nav-num"></span>
+      <span class="nav-label">Conclusion</span>
+    `;
+    conclusionBtn.addEventListener('click', () => navigate('conclusion'));
+    modulesList.appendChild(conclusionBtn);
   }
 
   function navigate(id) {
